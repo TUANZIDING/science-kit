@@ -1,0 +1,31 @@
+# science-kit matplotlib style — journal-ready defaults (final-size fonts 7 pt)
+figure.figsize: 3.35, 2.6          # single column, inches (85 mm)
+figure.dpi: 150
+savefig.dpi: 600
+savefig.bbox: tight
+savefig.pad_inches: 0.02
+pdf.fonttype: 42                   # editable text in Illustrator
+ps.fonttype: 42
+font.family: sans-serif
+font.sans-serif: Arial, Helvetica, Liberation Sans, DejaVu Sans
+font.size: 7
+axes.titlesize: 7
+axes.labelsize: 7
+xtick.labelsize: 6
+ytick.labelsize: 6
+legend.fontsize: 6
+legend.frameon: False
+axes.linewidth: 0.6
+axes.spines.top: False
+axes.spines.right: False
+axes.grid: False
+lines.linewidth: 1.0
+lines.markersize: 3
+xtick.major.width: 0.6
+ytick.major.width: 0.6
+xtick.major.size: 2.5
+ytick.major.size: 2.5
+errorbar.capsize: 2
+# Okabe–Ito colour-blind-safe cycle
+axes.prop_cycle: cycler('color', ['000000', 'E69F00', '56B4E9', '009E73', 'F0E442', '0072B2', 'D55E00', 'CC79A7'])
+image.cmap: viridis

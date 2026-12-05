@@ -1,0 +1,15 @@
+{
+  "name": "science-kit",
+  "owner": { "name": "TUANZIDING", "url": "https://github.com/TUANZIDING" },
+  "metadata": { "description": "Research skills for Claude Code (also readable by Codex)", "version": "0.1.0" },
+  "plugins": [
+    {
+      "name": "science-kit",
+      "source": "./plugins/science-kit",
+      "description": "Verified literature review, citation checking, reproducible analysis, figure style, reports, biology and clinical database lookups, batch screening, topic selection.",
+      "version": "0.1.0",
+      "category": "research",
+      "keywords": ["science", "research", "biomedical"]
+    }
+  ]
+}

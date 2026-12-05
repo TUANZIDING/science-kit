@@ -1,0 +1,43 @@
+{
+  "name": "science-kit",
+  "version": "0.1.0",
+  "description": "Claude Science-style research skills for Codex and Claude Code: verified literature review, citation checking, reproducible analysis, figure style, traceable reports, biology/clinical database lookups, batch screening and topic selection.",
+  "author": {
+    "name": "TUANZIDING",
+    "url": "https://github.com/TUANZIDING"
+  },
+  "homepage": "https://github.com/TUANZIDING/science-kit",
+  "repository": "https://github.com/TUANZIDING/science-kit",
+  "license": "MIT",
+  "keywords": [
+    "science",
+    "research",
+    "biomedical",
+    "literature",
+    "pubmed",
+    "statistics",
+    "figures",
+    "citations"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Science Kit",
+    "shortDescription": "Verified literature, reproducible analysis and research lookups",
+    "longDescription": "Ten research skills plus a stdlib-only CLI (scitools.py) for Europe PMC/PubMed, Crossref retraction checks, UniProt, MyGene, Reactome, STRING, RCSB PDB, GEO, ClinicalTrials.gov, openFDA and ChEMBL. Every citation is resolved against a database; every number comes from code that ran.",
+    "developerName": "TUANZIDING",
+    "category": "Research",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/TUANZIDING/science-kit",
+    "defaultPrompt": [
+      "Review the literature on TGFBR2 in fibro-adipogenic progenitors and check every citation",
+      "Check whether the references in draft.md are real and not retracted",
+      "Propose 3-5 research topics on radiation-induced muscle fibrosis with novelty scores"
+    ],
+    "brandColor": "#0072B2",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}
