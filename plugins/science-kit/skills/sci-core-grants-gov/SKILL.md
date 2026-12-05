@@ -30,3 +30,5 @@ description: Search Grants.gov for US federal funding opportunities (NIH, NSF, D
 `<plugin-root>` is the directory two levels above this file — it contains
 `skills/`, `scripts/` and `assets/`. With `install.sh` it is `~/.science-kit`.
 Run `scitools.py doctor` if a command fails.
+
+For Chinese national funding (NSFC / 国家自然科学基金), use `sci-cn-nsfc`.

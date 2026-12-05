@@ -1,7 +1,7 @@
 {
   "name": "science-kit",
-  "version": "0.2.0",
-  "description": "Claude Science-style research skills for Claude Code and Codex: 29 skills covering verified literature review, citation and retraction checking, reproducible analysis, publication figures, traceable reports, gene/protein/pathway/variant/cancer/structure/chemistry/drug/trial/funding lookups, long-PDF reading, batch screening and topic selection, backed by a stdlib-only CLI over 45+ public databases.",
+  "version": "0.3.0",
+  "description": "Claude Science-style research skills for Claude Code and Codex: 30 skills covering verified literature review, citation and retraction checking, reproducible analysis, publication figures, traceable reports, gene/protein/pathway/variant/cancer/structure/chemistry/drug/trial records, NSFC and US federal funding landscapes, long-PDF reading, batch screening and topic selection, over 45+ public databases.",
   "author": {
     "name": "TUANZIDING",
     "url": "https://github.com/TUANZIDING"
@@ -20,13 +20,17 @@
     "figures",
     "citations",
     "clinical-trials",
-    "drug-discovery"
+    "drug-discovery",
+    "nsfc",
+    "funding",
+    "grants",
+    "reproducibility"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Science Kit",
     "shortDescription": "Verified literature, reproducible analysis and research lookups",
-    "longDescription": "29 research skills mirroring Claude Science, plus scitools.py: a stdlib-only CLI over Europe PMC, Crossref, OpenAlex, arXiv, bioRxiv, Ensembl, UniProt, InterPro, QuickGO, Human Protein Atlas, Reactome, STRING, IntAct, GEO, PRIDE, GTEx, gnomAD, GWAS Catalog, cBioPortal, CIViC, JASPAR, UCSC, RCSB PDB, AlphaFold DB, PubChem, ChEMBL, Open Targets, openFDA, ClinicalTrials.gov, Grants.gov and NIH RePORTER. Every citation is resolved against a database; every number comes from code that ran.",
+    "longDescription": "30 research skills mirroring Claude Science, plus scitools.py: a dependency-free CLI with 75 commands over Europe PMC, Crossref, OpenAlex, arXiv, bioRxiv, Ensembl, UniProt, InterPro, QuickGO, Human Protein Atlas, Reactome, STRING, IntAct, GEO, PRIDE, GTEx, gnomAD, GWAS Catalog, cBioPortal, CIViC, JASPAR, UCSC, RCSB PDB, AlphaFold DB, PubChem, ChEMBL, Open Targets, openFDA, ClinicalTrials.gov, Grants.gov, NIH RePORTER and NSFC funding acknowledgements. Every citation is resolved against a database; every number comes from code that ran. Independent open-source project, not affiliated with Anthropic.",
     "developerName": "TUANZIDING",
     "category": "Research",
     "capabilities": [
@@ -37,7 +41,7 @@
     "defaultPrompt": [
       "Review the literature on TGFBR2 in fibro-adipogenic progenitors and verify every citation",
       "Check whether the references in draft.md are real and not retracted",
-      "Propose 3-5 research topics on radiation-induced muscle fibrosis with novelty scores",
+      "查一下放疗后肌肉纤维化方向 NSFC 近五年资助了哪些项目",
       "Run the science-kit doctor and tell me what is missing"
     ],
     "brandColor": "#0072B2",

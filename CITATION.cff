@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "science-kit: portable research skills for AI coding agents"
+message: "If you use this software, please cite it, and cite the underlying databases it queried."
+type: software
+authors:
+  - alias: TUANZIDING
+    website: "https://github.com/TUANZIDING"
+repository-code: "https://github.com/TUANZIDING/science-kit"
+url: "https://github.com/TUANZIDING/science-kit"
+abstract: >-
+  An open-source plugin that installs in both Claude Code and OpenAI Codex,
+  providing research skills (verified literature review, citation and
+  retraction checking, reproducible analysis, publication figures, traceable
+  reports) and a dependency-free command-line client for more than 45 public
+  science databases.
+keywords: [research, biomedical, literature, reproducibility, bioinformatics, AI agents]
+license: MIT
+version: 0.3.0
+date-released: 2026-12-05

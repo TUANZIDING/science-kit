@@ -24,7 +24,14 @@ import urllib.request
 
 UA = "science-kit/0.2 (+https://github.com/TUANZIDING/science-kit)"
 TIMEOUT = int(os.environ.get("SCITOOLS_TIMEOUT", "40"))
-EMAIL = os.environ.get("SCITOOLS_EMAIL", "")  # polite pool for Crossref/OpenAlex
+EMAIL = os.environ.get("SCITOOLS_EMAIL", "")  # polite pool for Crossref/OpenAlex; also NCBI contact
+NCBI_KEY = os.environ.get("SCITOOLS_NCBI_API_KEY", "")
+TOOL = "science-kit"
+
+# NCBI asks for <=3 requests/second without an API key, 10 with one, and for
+# every request to carry tool= and email=. _ncbi() below enforces both.
+_NCBI_MIN_INTERVAL = 0.11 if NCBI_KEY else 0.35
+_ncbi_last = [0.0]
 
 
 # ============================================================ http plumbing
@@ -612,16 +619,33 @@ def cmd_complex(a):
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 
 
+def _ncbi(url, params=None, **kw):
+    """Any NCBI call: adds tool/email/api_key and keeps under the rate limit."""
+    wait = _NCBI_MIN_INTERVAL - (time.time() - _ncbi_last[0])
+    if wait > 0:
+        time.sleep(wait)
+    p = dict(params or {})
+    p.setdefault("tool", TOOL)
+    if EMAIL:
+        p.setdefault("email", EMAIL)
+    if NCBI_KEY:
+        p.setdefault("api_key", NCBI_KEY)
+    try:
+        return _get(url, p, **kw)
+    finally:
+        _ncbi_last[0] = time.time()
+
+
 def cmd_geo(a):
     """GEO DataSets / Series search (NCBI E-utilities)."""
-    ids = (_get(f"{EUTILS}/esearch.fcgi",
-                {"db": "gds", "term": a.query, "retmax": a.n, "retmode": "json"})
+    ids = (_ncbi(f"{EUTILS}/esearch.fcgi",
+                 {"db": "gds", "term": a.query, "retmax": a.n, "retmode": "json"})
            or {}).get("esearchresult", {}).get("idlist", [])
     if not ids:
         _out([])
         return
-    res = (_get(f"{EUTILS}/esummary.fcgi",
-                {"db": "gds", "id": ",".join(ids), "retmode": "json"}) or {}).get("result", {})
+    res = (_ncbi(f"{EUTILS}/esummary.fcgi",
+                 {"db": "gds", "id": ",".join(ids), "retmode": "json"}) or {}).get("result", {})
     _out([{"accession": res[i].get("accession"), "title": res[i].get("title"),
            "type": res[i].get("gdstype"), "taxon": res[i].get("taxon"),
            "n_samples": res[i].get("n_samples"), "platform": res[i].get("gpl"),
@@ -857,13 +881,13 @@ def cmd_pubchem(a):
     key = urllib.parse.quote(a.query, safe="")
     props = ("MolecularFormula,MolecularWeight,CanonicalSMILES,InChIKey,IUPACName,"
              "XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount")
-    rec = _get(f"{PUG}/compound/{ns}/{key}/property/{props}/JSON")
+    rec = _ncbi(f"{PUG}/compound/{ns}/{key}/property/{props}/JSON")
     if not rec:
         print(f"not found in PubChem: {a.query}", file=sys.stderr)
         sys.exit(2)
     out = {"properties": (rec.get("PropertyTable") or {}).get("Properties", [])}
     if a.synonyms:
-        syn = _get(f"{PUG}/compound/{ns}/{key}/synonyms/JSON") or {}
+        syn = _ncbi(f"{PUG}/compound/{ns}/{key}/synonyms/JSON") or {}
         info = (syn.get("InformationList") or {}).get("Information", [{}])[0]
         out["synonyms"] = (info.get("Synonym") or [])[:20]
     _out(out)
@@ -1077,7 +1101,7 @@ CHECKS = [
     ("string", "pathways", lambda: _get("https://string-db.org/api/json/network", {"identifiers": "TP53", "caller_identity": "science-kit"})),
     ("intact", "pathways", lambda: _get("https://www.ebi.ac.uk/intact/ws/interaction/findInteractions/TP53", {"page": 0, "pageSize": 1})),
     ("complexportal", "pathways", lambda: _get("https://www.ebi.ac.uk/intact/complex-ws/search/TP53", {"size": 1})),
-    ("ncbi_eutils", "datasets", lambda: _get(f"{EUTILS}/esearch.fcgi", {"db": "gds", "term": "fibrosis", "retmax": 1, "retmode": "json"})),
+    ("ncbi_eutils", "datasets", lambda: _ncbi(f"{EUTILS}/esearch.fcgi", {"db": "gds", "term": "fibrosis", "retmax": 1, "retmode": "json"})),
     ("biostudies", "datasets", lambda: _get("https://www.ebi.ac.uk/biostudies/api/v1/arrayexpress/search", {"query": "fibrosis", "pageSize": 1})),
     ("pride", "datasets", lambda: _get("https://www.ebi.ac.uk/pride/ws/archive/v3/search/projects", {"keyword": "fibrosis", "pageSize": 1, "page": 0})),
     ("metabolights", "datasets", lambda: _get("https://www.ebi.ac.uk/metabolights/ws/studies")),
@@ -1095,7 +1119,7 @@ CHECKS = [
     ("rcsb_pdb", "structure", lambda: _get("https://data.rcsb.org/rest/v1/core/entry/1A3N")),
     ("alphafold", "structure", lambda: _get("https://alphafold.ebi.ac.uk/api/prediction/P04637")),
     ("emdb", "structure", lambda: _get("https://www.ebi.ac.uk/emdb/api/search/ribosome", {"rows": 1})),
-    ("pubchem", "chemistry", lambda: _get(f"{PUG}/compound/name/aspirin/property/MolecularFormula/JSON")),
+    ("pubchem", "chemistry", lambda: _ncbi(f"{PUG}/compound/name/aspirin/property/MolecularFormula/JSON")),
     ("chebi", "chemistry", lambda: _get("https://www.ebi.ac.uk/chebi/backend/api/public/es_search/", {"term": "water", "size": 1, "page": 1})),
     ("bindingdb", "chemistry", lambda: _get("https://bindingdb.org/axis2/services/BDBService/getLigandsByUniprots", {"uniprot": "P04637", "code": 0, "response": "application/json"})),
     ("rhea", "chemistry", lambda: _get("https://www.ebi.ac.uk/rhea/rhea-ws/rest/1.0/ws/reaction", {"q": "CHEBI:15377", "format": "json", "limit": 1})),
@@ -1190,7 +1214,7 @@ def cmd_pubchem_similar(a):
     """PubChem: 2-D similarity search (Tanimoto >= threshold) from a SMILES or CID."""
     ns = "cid" if a.query.isdigit() else "smiles"
     props = ("MolecularFormula,MolecularWeight,CanonicalSMILES,InChIKey,IUPACName,XLogP,TPSA")
-    res = _get(f"{PUG}/compound/fastsimilarity_2d/{ns}/"
+    res = _ncbi(f"{PUG}/compound/fastsimilarity_2d/{ns}/"
                f"{urllib.parse.quote(a.query, safe='')}/property/{props}/JSON",
                {"Threshold": a.threshold, "MaxRecords": a.n})
     _out((res or {}).get("PropertyTable", {}).get("Properties", []))
@@ -1209,6 +1233,285 @@ def cmd_drug(a):
              mechanismsOfAction{ rows{ mechanismOfAction actionType targets{ approvedSymbol } } }
              indications{ count rows{ maxClinicalStage disease{ id name } } } } }"""
     _out(_gql(OT, q, {"id": hits[0]["id"]}))
+
+
+# ================================================= funding-acknowledgement search
+NSFC_AGENCY = "National Natural Science Foundation of China"
+
+# NSFC grant numbers start with a two-digit department code.
+NSFC_DEPT = {
+    "11": "数理科学部 (Mathematics & Physics, A)", "12": "数理科学部 (Mathematics & Physics, A)",
+    "21": "化学科学部 (Chemistry, B)", "22": "化学科学部 (Chemistry, B)",
+    "31": "生命科学部 (Life Sciences, C)", "32": "生命科学部 (Life Sciences, C)",
+    "41": "地球科学部 (Earth Sciences, D)", "42": "地球科学部 (Earth Sciences, D)",
+    "51": "工程与材料科学部 (Engineering & Materials, E)",
+    "52": "工程与材料科学部 (Engineering & Materials, E)",
+    "61": "信息科学部 (Information Sciences, F)", "62": "信息科学部 (Information Sciences, F)",
+    "71": "管理科学部 (Management, G)", "72": "管理科学部 (Management, G)",
+    "81": "医学科学部 (Health Sciences, H)", "82": "医学科学部 (Health Sciences, H)",
+    "91": "交叉学科/重大研究计划 (Major Research Plan)",
+    "92": "交叉科学部 (Interdisciplinary)",
+}
+
+
+def _split_grant_ids(raw):
+    """One grantId field may hold several numbers: '82470499, 82270457'."""
+    return [g for g in re.split(r"[,;/\s]+", str(raw or "")) if re.fullmatch(r"[A-Za-z]?\d{5,10}", g)]
+
+
+def cmd_nsfc(a):
+    """NSFC-funded papers and grant numbers, via funding acknowledgements in Europe PMC."""
+    agency = a.agency or NSFC_AGENCY
+    if a.grant:
+        q = f'GRANT_ID:"{a.grant}"'
+    else:
+        q = f'GRANT_AGENCY:"{agency}"'
+        if a.query:
+            q += f" AND ({a.query})"
+    if a.since:
+        q += f" AND FIRST_PDATE:[{a.since}-01-01 TO {a.until or 3000}-12-31]"
+    res = _get(f"{EPMC}/search", {"query": q, "format": "json", "resultType": "core",
+                                  "pageSize": min(a.n, 100), "sort": a.sort})
+    res = res or {}
+    papers, grants = [], {}
+    for r in res.get("resultList", {}).get("result", []):
+        gl = (r.get("grantsList") or {}).get("grant") or []
+        if isinstance(gl, dict):
+            gl = [gl]
+        mine = [g for g in gl if agency.lower() in (g.get("agency") or "").lower()]
+        paper_gids = []
+        for g in mine:
+            for gid in _split_grant_ids(g.get("grantId")):
+                paper_gids.append(gid)
+                e = grants.setdefault(gid, {"grant_id": gid,
+                                            "department": NSFC_DEPT.get(gid.lstrip("U")[:2]),
+                                            "papers": 0, "example_pmid": r.get("pmid")})
+                e["papers"] += 1
+        papers.append({"title": r.get("title"), "year": r.get("pubYear"),
+                       "journal": ((r.get("journalInfo") or {}).get("journal") or {}).get("title")
+                                  or r.get("journalTitle"),
+                       "pmid": r.get("pmid"), "doi": r.get("doi"),
+                       "authors": r.get("authorString"),
+                       "cited_by": r.get("citedByCount"),
+                       "grant_ids": sorted(set(paper_gids)),
+                       "all_funders": sorted({g.get("agency") for g in gl if g.get("agency")}),
+                       "abstract": r.get("abstract") if a.abstracts else None})
+    if not a.abstracts:
+        for pp in papers:
+            pp.pop("abstract", None)
+    if a.grant:
+        grants = {k: v for k, v in grants.items() if k == a.grant} or grants
+    _out({"agency": agency, "query": q, "hit_count": res.get("hitCount"),
+          "grants_seen": sorted(grants.values(), key=lambda g: -g["papers"]),
+          "papers": papers,
+          "note": ("Funding acknowledgements indexed by Europe PMC, not the NSFC portal. "
+                   "Coverage is limited to papers whose publisher deposited funding data. "
+                   "For the official record search https://kd.nsfc.cn/ by hand.")})
+
+
+# ============================================ article identifiers and matching
+def cmd_idconvert(a):
+    """Convert between PMID, PMCID, DOI and NIHMS id (NCBI ID Converter)."""
+    res = _ncbi("https://www.ncbi.nlm.nih.gov/pmc/utils/idconv/v1.0/",
+                {"ids": ",".join(_ids(a.ids)), "format": "json", "versions": "no"})
+    _out((res or {}).get("records", res))
+
+
+def cmd_related(a):
+    """Articles NCBI computes as related to this PMID."""
+    kind, val = _resolve_id(a.id)
+    if kind != "pmid":
+        rec = _epmc_lookup(kind, val)
+        val = (rec or {}).get("pmid")
+        if not val:
+            print("need a record with a PMID", file=sys.stderr)
+            sys.exit(2)
+    res = _ncbi(f"{EUTILS}/elink.fcgi",
+                {"dbfrom": "pubmed", "db": "pubmed", "id": val,
+                 "linkname": "pubmed_pubmed", "retmode": "json"})
+    links = []
+    for ls in ((res or {}).get("linksets") or []):
+        for db in ls.get("linksetdbs", []):
+            links += db.get("links", [])
+    links = [l for l in links if str(l) != str(val)][: a.n]
+    if not links:
+        _out([])
+        return
+    summ = (_ncbi(f"{EUTILS}/esummary.fcgi",
+                  {"db": "pubmed", "id": ",".join(map(str, links)), "retmode": "json"})
+            or {}).get("result", {})
+    _out([{"pmid": i, "title": summ[str(i)].get("title"),
+           "journal": summ[str(i)].get("fulljournalname"),
+           "year": (summ[str(i)].get("pubdate") or "")[:4]}
+          for i in links if str(i) in summ])
+
+
+def cmd_lookup(a):
+    """Find a paper from a free-text citation string (NCBI citation matcher)."""
+    res = _ncbi("https://pubmed.ncbi.nlm.nih.gov/api/citmatch/",
+                {"method": "heuristic", "raw-text": a.citation})
+    hits = (((res or {}).get("result") or {}).get("uids")) or []
+    out = []
+    for h in hits[: a.n]:
+        pmid = h.get("pubmed")
+        rec = _epmc_lookup("pmid", pmid) if pmid else None
+        out.append({"pmid": pmid, "score": h.get("score"),
+                    "resolved_title": (rec or {}).get("title"),
+                    "year": (rec or {}).get("year"), "doi": (rec or {}).get("doi")})
+    _out({"citation": a.citation, "matches": out})
+
+
+def cmd_published(a):
+    """Has this preprint been published in a journal? (bioRxiv/medRxiv publisher link)"""
+    res = _get(f"https://api.biorxiv.org/details/{a.server}/{a.doi}")
+    pub = _get(f"https://api.biorxiv.org/pubs/{a.server}/{a.doi}")
+    coll = (pub or {}).get("collection") or []
+    _out({"preprint_doi": a.doi,
+          "preprint": ((res or {}).get("collection") or [{}])[-1],
+          "published": coll[0] if coll else None,
+          "is_published": bool(coll)})
+
+
+# ============================================== clinical trial analysis extras
+def _trial_studies(params, n):
+    res = _get("https://clinicaltrials.gov/api/v2/studies",
+               dict(params, pageSize=min(n, 100), format="json"))
+    return (res or {}).get("studies", [])
+
+
+def cmd_endpoints(a):
+    """Compare primary and secondary endpoints across trials of a condition."""
+    studies = _trial_studies({"query.cond": a.condition, "query.intr": a.intervention,
+                              "filter.overallStatus": a.status}, a.n)
+    rows, tally = [], {}
+    for s in studies:
+        p = s.get("protocolSection", {})
+        om = p.get("outcomesModule", {})
+        prim = [o.get("measure") for o in om.get("primaryOutcomes", [])]
+        for m in prim:
+            if m:
+                tally[m.strip().lower()] = tally.get(m.strip().lower(), 0) + 1
+        rows.append({"nct": p.get("identificationModule", {}).get("nctId"),
+                     "phase": p.get("designModule", {}).get("phases"),
+                     "enrollment": (p.get("designModule", {}).get("enrollmentInfo") or {}).get("count"),
+                     "status": p.get("statusModule", {}).get("overallStatus"),
+                     "primary": prim,
+                     "primary_timeframes": [o.get("timeFrame") for o in om.get("primaryOutcomes", [])],
+                     "secondary": [o.get("measure") for o in om.get("secondaryOutcomes", [])][:8]})
+    _out({"condition": a.condition, "trials": len(rows),
+          "most_common_primary_endpoints": sorted(tally.items(), key=lambda kv: -kv[1])[:20],
+          "studies": rows})
+
+
+def cmd_investigators(a):
+    """Principal investigators and sites running trials for a condition."""
+    studies = _trial_studies({"query.cond": a.condition, "query.locn": a.location,
+                              "filter.overallStatus": a.status or "RECRUITING"}, a.n)
+    people, sites = {}, {}
+    for s in studies:
+        p = s.get("protocolSection", {})
+        nct = p.get("identificationModule", {}).get("nctId")
+        for o in (p.get("contactsLocationsModule", {}) or {}).get("overallOfficials", []) or []:
+            k = o.get("name")
+            if k:
+                e = people.setdefault(k, {"name": k, "affiliation": o.get("affiliation"),
+                                          "role": o.get("role"), "trials": []})
+                e["trials"].append(nct)
+        for loc in (p.get("contactsLocationsModule", {}) or {}).get("locations", []) or []:
+            k = loc.get("facility")
+            if k:
+                e = sites.setdefault(k, {"facility": k, "city": loc.get("city"),
+                                         "country": loc.get("country"), "trials": []})
+                e["trials"].append(nct)
+    _out({"condition": a.condition,
+          "investigators": sorted(people.values(), key=lambda x: -len(x["trials"]))[: a.n],
+          "sites": sorted(sites.values(), key=lambda x: -len(x["trials"]))[: a.n]})
+
+
+def cmd_eligibility(a):
+    """Trials a patient profile might fit (eligibility text is still read by a human)."""
+    params = {"query.cond": a.condition, "filter.overallStatus": a.status or "RECRUITING"}
+    if a.location:
+        params["query.locn"] = a.location
+    out = []
+    for s in _trial_studies(params, a.n):
+        p = s.get("protocolSection", {})
+        el = p.get("eligibilityModule", {})
+        out.append({"nct": p.get("identificationModule", {}).get("nctId"),
+                    "title": p.get("identificationModule", {}).get("briefTitle"),
+                    "sex": el.get("sex"), "min_age": el.get("minimumAge"),
+                    "max_age": el.get("maximumAge"),
+                    "healthy_volunteers": el.get("healthyVolunteers"),
+                    "criteria": (el.get("eligibilityCriteria") or "")[:1500]})
+    _out({"note": "Screening is a clinician's judgement; this only surfaces the criteria text.",
+          "trials": out})
+
+
+# ========================================================== FDA safety records
+def _openfda(path, search, n, extra=None):
+    return _get(f"https://api.fda.gov/{path}.json",
+                dict(extra or {}, search=search, limit=n))
+
+
+def cmd_faers(a):
+    """FDA adverse event reports (FAERS) for a drug."""
+    if a.count:
+        res = _openfda("drug/event", f'patient.drug.medicinalproduct:"{a.drug}"', 0,
+                       {"count": "patient.reaction.reactionmeddrapt.exact"})
+        _out({"drug": a.drug, "top_reactions": (res or {}).get("results", [])[: a.n],
+              "note": "Spontaneous reports: counts are not incidence and imply no causation."})
+        return
+    res = _openfda("drug/event", f'patient.drug.medicinalproduct:"{a.drug}"', a.n)
+    _out([{"report_id": r.get("safetyreportid"), "received": r.get("receivedate"),
+           "serious": r.get("serious"), "outcome": r.get("seriousnessdeath"),
+           "reactions": [x.get("reactionmeddrapt") for x in r.get("patient", {}).get("reaction", [])]}
+          for r in (res or {}).get("results", [])])
+
+
+def cmd_recalls(a):
+    """FDA enforcement reports (recalls) for a drug, device or food."""
+    res = _openfda(f"{a.kind}/enforcement", f'product_description:"{a.query}"', a.n)
+    _out([{"date": r.get("recall_initiation_date"), "classification": r.get("classification"),
+           "status": r.get("status"), "reason": r.get("reason_for_recall"),
+           "firm": r.get("recalling_firm"), "product": (r.get("product_description") or "")[:200]}
+          for r in (res or {}).get("results", [])])
+
+
+def cmd_device(a):
+    """FDA device records: 510(k) clearances, PMA approvals or MAUDE adverse events."""
+    paths = {"510k": "device/510k", "pma": "device/pma", "maude": "device/event",
+             "classification": "device/classification", "recall": "device/recall"}
+    field = {"510k": "device_name", "pma": "trade_name", "maude": "device.brand_name",
+             "classification": "device_name", "recall": "product_description"}[a.kind]
+    res = _openfda(paths[a.kind], f'{field}:"{a.query}"', a.n)
+    _out((res or {}).get("results", []))
+
+
+def cmd_vaers(a):
+    """Vaccine adverse event reports (openFDA mirror of VAERS-style data)."""
+    res = _openfda("drug/event",
+                   f'patient.drug.medicinalproduct:"{a.vaccine}" AND patient.drug.drugcharacterization:1',
+                   a.n)
+    _out({"vaccine": a.vaccine, "reports": len((res or {}).get("results", [])),
+          "note": "Spontaneous reports; no causal inference. For VAERS proper use wonder.cdc.gov.",
+          "results": (res or {}).get("results", [])})
+
+
+def cmd_admet(a):
+    """ChEMBL computed physicochemical / ADMET-relevant properties for a molecule."""
+    res = _get("https://www.ebi.ac.uk/chembl/api/data/molecule/search.json",
+               {"q": a.query, "limit": 1})
+    mols = (res or {}).get("molecules", [])
+    if not mols:
+        print(f"not found in ChEMBL: {a.query}", file=sys.stderr)
+        sys.exit(2)
+    m = mols[0]
+    _out({"chembl_id": m.get("molecule_chembl_id"), "name": m.get("pref_name"),
+          "properties": m.get("molecule_properties"),
+          "structures": {k: v for k, v in (m.get("molecule_structures") or {}).items()
+                         if k in ("canonical_smiles", "standard_inchi_key")},
+          "oral": m.get("oral"), "parenteral": m.get("parenteral"), "topical": m.get("topical"),
+          "note": "Computed descriptors, not measured ADMET. Measured values: BindingDB, literature."})
 
 
 # ==================================================================== main
@@ -1347,6 +1650,39 @@ def main(argv=None):
     s = add("pubchem-similar", cmd_pubchem_similar); s.add_argument("query")
     s.add_argument("--threshold", type=int, default=90); s.add_argument("-n", type=int, default=20)
     s = add("drug", cmd_drug); s.add_argument("drug")
+
+    # funding acknowledgements (NSFC and other agencies)
+    s = add("nsfc", cmd_nsfc); s.add_argument("--query"); s.add_argument("--grant")
+    s.add_argument("--agency", help="default: National Natural Science Foundation of China")
+    s.add_argument("--since"); s.add_argument("--until"); s.add_argument("--sort")
+    s.add_argument("--abstracts", action="store_true"); s.add_argument("-n", type=int, default=50)
+
+    # identifiers and citation matching
+    s = add("idconvert", cmd_idconvert); s.add_argument("ids", help="comma separated PMIDs/PMCIDs/DOIs")
+    s = add("related", cmd_related); s.add_argument("id"); s.add_argument("-n", type=int, default=20)
+    s = add("lookup", cmd_lookup); s.add_argument("citation"); s.add_argument("-n", type=int, default=5)
+    s = add("published", cmd_published); s.add_argument("doi")
+    s.add_argument("--server", default="biorxiv", choices=["biorxiv", "medrxiv"])
+
+    # trial analysis
+    s = add("endpoints", cmd_endpoints); s.add_argument("condition")
+    s.add_argument("--intervention"); s.add_argument("--status"); s.add_argument("-n", type=int, default=50)
+    s = add("investigators", cmd_investigators); s.add_argument("condition")
+    s.add_argument("--location"); s.add_argument("--status"); s.add_argument("-n", type=int, default=30)
+    s = add("eligibility", cmd_eligibility); s.add_argument("condition")
+    s.add_argument("--location"); s.add_argument("--status"); s.add_argument("-n", type=int, default=20)
+
+    # FDA safety
+    s = add("faers", cmd_faers); s.add_argument("drug"); s.add_argument("--count", action="store_true")
+    s.add_argument("-n", type=int, default=20)
+    s = add("recalls", cmd_recalls); s.add_argument("query")
+    s.add_argument("--kind", default="drug", choices=["drug", "device", "food"])
+    s.add_argument("-n", type=int, default=20)
+    s = add("device", cmd_device); s.add_argument("query")
+    s.add_argument("--kind", default="510k", choices=["510k", "pma", "maude", "classification", "recall"])
+    s.add_argument("-n", type=int, default=10)
+    s = add("vaers", cmd_vaers); s.add_argument("vaccine"); s.add_argument("-n", type=int, default=10)
+    s = add("admet", cmd_admet); s.add_argument("query")
 
     # util
     s = add("doctor", cmd_doctor); s.add_argument("--only", help="limit to a source or group")

@@ -35,6 +35,12 @@ The human chooses the direction; your job is candidates with honest evidence.
    readouts, controls, expected vs. alternative outcomes), timeline, and the
    key references. Run `sci-core-citation-check` on the references.
 
+## 基金维度（中国用户）
+
+除了文献新颖性，用 `sci-cn-nsfc` 查该方向的 NSFC 资助格局：已资助多少、
+哪个学部、哪些团队。竞争密度和机会窗口对选题的影响不亚于文献空白。
+US federal funding: `sci-core-grants-gov`.
+
 ## Retrospective validation (optional)
 
 To test the procedure, pick a published high-impact paper, restrict searches
