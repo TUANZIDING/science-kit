@@ -1,7 +1,7 @@
 {
   "name": "science-kit",
-  "version": "0.1.0",
-  "description": "Claude Science-style research skills for Claude Code and Codex: verified literature review, citation checking, reproducible analysis, figure style, traceable reports, gene/protein/pathway/trial/drug lookups, batch screening and evidence-grounded topic selection.",
+  "version": "0.2.0",
+  "description": "Claude Science-style research skills for Claude Code and Codex: 29 skills covering verified literature review, citation and retraction checking, reproducible analysis, publication figures, traceable reports, gene/protein/pathway/variant/cancer/structure/chemistry/drug/trial/funding lookups, long-PDF reading, batch screening and topic selection, backed by a stdlib-only CLI over 45+ public databases.",
   "author": {
     "name": "TUANZIDING",
     "url": "https://github.com/TUANZIDING"
@@ -15,9 +15,12 @@
     "biomedical",
     "literature",
     "pubmed",
+    "bioinformatics",
     "statistics",
     "figures",
-    "citations"
+    "citations",
+    "clinical-trials",
+    "drug-discovery"
   ],
   "icon": "./assets/icon.png"
 }

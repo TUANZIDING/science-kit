@@ -32,6 +32,8 @@ context at once.
 
 Quote at most a short phrase at a time; paraphrase the rest.
 
-## Paths
+---
 
-`<plugin-root>` is two directories above this SKILL.md (plugin install). If the skills were installed with `install.sh` instead, it is `~/.science-kit`.
+`<plugin-root>` is the directory two levels above this file — it contains
+`skills/`, `scripts/` and `assets/`. With `install.sh` it is `~/.science-kit`.
+Run `scitools.py doctor` if a command fails.

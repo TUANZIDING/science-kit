@@ -1,15 +1,25 @@
 {
   "name": "science-kit",
-  "owner": { "name": "TUANZIDING", "url": "https://github.com/TUANZIDING" },
-  "metadata": { "description": "Research skills for Claude Code (also readable by Codex)", "version": "0.1.0" },
+  "owner": {
+    "name": "TUANZIDING",
+    "url": "https://github.com/TUANZIDING"
+  },
+  "metadata": {
+    "description": "Research skills for Claude Code (also readable by Codex)",
+    "version": "0.2.0"
+  },
   "plugins": [
     {
       "name": "science-kit",
       "source": "./plugins/science-kit",
-      "description": "Verified literature review, citation checking, reproducible analysis, figure style, reports, biology and clinical database lookups, batch screening, topic selection.",
-      "version": "0.1.0",
+      "description": "Claude Science-style research skills for Claude Code and Codex: 29 skills covering verified literature review, citation and retraction checking, reproducible analysis, publication figures, traceable reports, gene/protein/pathway/variant/cancer/structure/chemistry/drug/trial/funding lookups, long-PDF reading, batch screening and topic selection, backed by a stdlib-only CLI over 45+ public databases.",
+      "version": "0.2.0",
       "category": "research",
-      "keywords": ["science", "research", "biomedical"]
+      "keywords": [
+        "science",
+        "research",
+        "biomedical"
+      ]
     }
   ]
 }

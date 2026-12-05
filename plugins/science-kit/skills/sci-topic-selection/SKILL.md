@@ -12,9 +12,9 @@ The human chooses the direction; your job is candidates with honest evidence.
 1. **Scope** — disease/tissue, model systems available (cells, mice,
    patient samples), techniques the lab can run, time and budget horizon.
    Ask for whatever is missing that changes the candidates.
-2. **Map the field** with `sci-lit-review`: what is established, what is
+2. **Map the field** with `sci-core-lit-review`: what is established, what is
    contested, what is recent (last 3 years), and which reviews list open
-   questions. Use `sci-bio-lookup` for pathway/network context and `geo` for
+   questions. Use `sci-bio-gene-protein-lookup` / `sci-bio-pathways` / `sci-bio-omics-datasets` for pathway/network context and `geo` for
    public datasets that could give preliminary data.
 3. **Generate 3–5 candidates**, each a falsifiable question
    ("Is X required for Y in Z after W?"), not a theme.
@@ -33,7 +33,7 @@ The human chooses the direction; your job is candidates with honest evidence.
 6. **After the person chooses**: aims outline — central hypothesis, 2–3
    aims, each with experiments (model, groups, n with a power rationale,
    readouts, controls, expected vs. alternative outcomes), timeline, and the
-   key references. Run `sci-citation-check` on the references.
+   key references. Run `sci-core-citation-check` on the references.
 
 ## Retrospective validation (optional)
 
@@ -41,6 +41,8 @@ To test the procedure, pick a published high-impact paper, restrict searches
 to before its publication date (`--since` + a `FIRST_PDATE` upper bound in the
 query), and see whether its question appears among your candidates.
 
-## Paths
+---
 
-`<plugin-root>` is two directories above this SKILL.md (plugin install). If the skills were installed with `install.sh` instead, it is `~/.science-kit`.
+`<plugin-root>` is the directory two levels above this file — it contains
+`skills/`, `scripts/` and `assets/`. With `install.sh` it is `~/.science-kit`.
+Run `scitools.py doctor` if a command fails.

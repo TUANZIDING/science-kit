@@ -1,7 +1,7 @@
 {
   "name": "science-kit",
-  "version": "0.1.0",
-  "description": "Claude Science-style research skills for Codex and Claude Code: verified literature review, citation checking, reproducible analysis, figure style, traceable reports, biology/clinical database lookups, batch screening and topic selection.",
+  "version": "0.2.0",
+  "description": "Claude Science-style research skills for Claude Code and Codex: 29 skills covering verified literature review, citation and retraction checking, reproducible analysis, publication figures, traceable reports, gene/protein/pathway/variant/cancer/structure/chemistry/drug/trial/funding lookups, long-PDF reading, batch screening and topic selection, backed by a stdlib-only CLI over 45+ public databases.",
   "author": {
     "name": "TUANZIDING",
     "url": "https://github.com/TUANZIDING"
@@ -15,15 +15,18 @@
     "biomedical",
     "literature",
     "pubmed",
+    "bioinformatics",
     "statistics",
     "figures",
-    "citations"
+    "citations",
+    "clinical-trials",
+    "drug-discovery"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Science Kit",
     "shortDescription": "Verified literature, reproducible analysis and research lookups",
-    "longDescription": "Ten research skills plus a stdlib-only CLI (scitools.py) for Europe PMC/PubMed, Crossref retraction checks, UniProt, MyGene, Reactome, STRING, RCSB PDB, GEO, ClinicalTrials.gov, openFDA and ChEMBL. Every citation is resolved against a database; every number comes from code that ran.",
+    "longDescription": "29 research skills mirroring Claude Science, plus scitools.py: a stdlib-only CLI over Europe PMC, Crossref, OpenAlex, arXiv, bioRxiv, Ensembl, UniProt, InterPro, QuickGO, Human Protein Atlas, Reactome, STRING, IntAct, GEO, PRIDE, GTEx, gnomAD, GWAS Catalog, cBioPortal, CIViC, JASPAR, UCSC, RCSB PDB, AlphaFold DB, PubChem, ChEMBL, Open Targets, openFDA, ClinicalTrials.gov, Grants.gov and NIH RePORTER. Every citation is resolved against a database; every number comes from code that ran.",
     "developerName": "TUANZIDING",
     "category": "Research",
     "capabilities": [
@@ -32,9 +35,10 @@
     ],
     "websiteURL": "https://github.com/TUANZIDING/science-kit",
     "defaultPrompt": [
-      "Review the literature on TGFBR2 in fibro-adipogenic progenitors and check every citation",
+      "Review the literature on TGFBR2 in fibro-adipogenic progenitors and verify every citation",
       "Check whether the references in draft.md are real and not retracted",
-      "Propose 3-5 research topics on radiation-induced muscle fibrosis with novelty scores"
+      "Propose 3-5 research topics on radiation-induced muscle fibrosis with novelty scores",
+      "Run the science-kit doctor and tell me what is missing"
     ],
     "brandColor": "#0072B2",
     "composerIcon": "./assets/icon.png",
