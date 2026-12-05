@@ -1,6 +1,6 @@
 {
   "name": "science-kit",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Claude Science-style research skills for Claude Code and Codex: 30 skills covering verified literature review, citation and retraction checking, reproducible analysis, publication figures, traceable reports, gene/protein/pathway/variant/cancer/structure/chemistry/drug/trial records, NSFC and US federal funding landscapes, long-PDF reading, batch screening and topic selection, over 45+ public databases.",
   "author": {
     "name": "TUANZIDING",

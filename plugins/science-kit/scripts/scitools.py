@@ -13,6 +13,9 @@ exit code, so "no hits" is distinguishable from "the lookup failed".
 from __future__ import annotations
 
 import argparse
+import csv
+import io
+import ssl
 import json
 import os
 import re
@@ -23,6 +26,12 @@ import urllib.parse
 import urllib.request
 
 UA = "science-kit/0.2 (+https://github.com/TUANZIDING/science-kit)"
+# This macOS Python installation has an older default root store.
+_TLS_CONTEXT = ssl.create_default_context()
+_mac_ca = "/opt/homebrew/etc/ca-certificates/cert.pem"
+if sys.platform == "darwin" and not os.environ.get("SSL_CERT_FILE") and os.path.isfile(_mac_ca):
+    _TLS_CONTEXT.load_verify_locations(cafile=_mac_ca)
+
 TIMEOUT = int(os.environ.get("SCITOOLS_TIMEOUT", "40"))
 EMAIL = os.environ.get("SCITOOLS_EMAIL", "")  # polite pool for Crossref/OpenAlex; also NCBI contact
 NCBI_KEY = os.environ.get("SCITOOLS_NCBI_API_KEY", "")
@@ -49,7 +58,7 @@ def _req(url, params=None, *, accept="application/json", data=None, ctype=None,
     for attempt in range(retries):
         try:
             rq = urllib.request.Request(url, data=data, headers=h, method=method)
-            with urllib.request.urlopen(rq, timeout=TIMEOUT) as r:
+            with urllib.request.urlopen(rq, timeout=TIMEOUT, context=_TLS_CONTEXT) as r:
                 body = r.read().decode("utf-8", "replace")
             return body if raw else (json.loads(body) if body.strip() else None)
         except urllib.error.HTTPError as e:
@@ -716,10 +725,17 @@ def cmd_gtex(a):
     _out({"gene": a.gene, "gencodeId": gid, "unit": "median TPM", "tissues": rows[: a.n]})
 
 
+def _cell_types():
+    base = "https://cellguide.cellxgene.cziscience.com"
+    snapshot = _get(f"{base}/latest_snapshot_identifier", raw=True).strip()
+    if not snapshot.isdecimal():
+        raise ValueError("Unexpected Cell Guide snapshot identifier")
+    return _get(f"{base}/{snapshot}/celltype_metadata.json")
+
 def cmd_cellguide(a):
-    """CZ CELLxGENE: cell type marker genes and description."""
-    res = _get("https://api.cellxgene.cziscience.com/cellguide/v1/cell_types")
-    matches = [c for c in (res or []) if a.query.lower() in json.dumps(c).lower()][: a.n]
+    """Search Cell Guide ontology labels, descriptions and synonyms."""
+    matches = [cell for cell in _cell_types().values()
+               if a.query.lower() in json.dumps(cell, ensure_ascii=False).lower()][:a.n]
     _out(matches or {"note": "no match; try a Cell Ontology label such as 'fibroblast'"})
 
 
@@ -742,26 +758,36 @@ def cmd_gnomad(a):
         _out(_gql(GNOMAD, q, {"g": a.gene}))
 
 
-def cmd_gwas(a):
-    """GWAS Catalog associations for a variant or a gene."""
-    if a.rsid:
-        res = _get(f"https://www.ebi.ac.uk/gwas/rest/api/singleNucleotidePolymorphisms/{a.rsid}/associations",
-                   {"projection": "associationBySnp"})
-    else:
-        res = _get("https://www.ebi.ac.uk/gwas/rest/api/associations/search/findByGene",
-                   {"geneName": a.gene, "size": a.n})
-    assoc = (res or {}).get("_embedded", {}).get("associations", [])
-    _out([{"p_value": x.get("pvalue"), "or_beta": x.get("orPerCopyNum") or x.get("betaNum"),
-           "beta_unit": x.get("betaUnit"), "risk_allele":
-               [l.get("riskAlleleName") for l in x.get("loci", [{}])[0].get("strongestRiskAlleles", [])],
-           "reported_trait": x.get("_links", {}).get("study", {}).get("href")}
-          for x in assoc][: a.n])
+def _gwas(rsid, gene, limit):
+    if not (rsid or gene):
+        raise ValueError("Supply --rsid or --gene")
+    params = {"rs_id": rsid} if rsid else {"mapped_gene": gene, "extended_geneset": "true"}
+    params["size"] = max(1, min(limit, 100))
+    url = "https://www.ebi.ac.uk/gwas/rest/api/v2/associations"
+    rows = []
+    while url and len(rows) < limit:
+        res = _get(url, params)
+        rows.extend(res["_embedded"]["associations"])
+        url = res.get("_links", {}).get("next", {}).get("href")
+        params = None
+    return rows[:limit]
 
+def cmd_gwas(a):
+    rows = _gwas(a.rsid, a.gene, a.n)
+    _out([{"p_value": row["p_value"], "or_beta": row.get("or_per_copy_num") or row.get("beta"),
+           "beta_unit": row.get("beta_unit"), "risk_allele": row.get("snp_effect_allele"),
+           "reported_trait": row.get("reported_trait"), "accession_id": row.get("accession_id"),
+           "association_id": row["association_id"]} for row in rows])
+
+def _clingen(gene):
+    url = "https://search.clinicalgenome.org/kb/reports/curation-activity-summary-report"
+    rows = csv.reader(io.StringIO(_get(url, accept="text/csv", raw=True)))
+    header = next(row for row in rows if "hgnc_id" in row)
+    index = header.index("hgnc_id")
+    return [dict(zip(header, row)) for row in rows if len(row) > index and row[index] == gene]
 
 def cmd_clingen(a):
-    """ClinGen: gene-disease validity and dosage sensitivity for a gene."""
-    res = _get(f"https://search.clinicalgenome.org/kb/genes/{a.gene}", {"format": "json"})
-    _out(res)
+    _out(_clingen(a.gene))
 
 
 # =========================================================== cancer genomics
@@ -792,11 +818,14 @@ def cmd_cbioportal(a):
           "top_changes": sorted(counts.items(), key=lambda kv: -kv[1])[:20]})
 
 
-def cmd_civic(a):
-    """CIViC: curated clinical evidence for variants of a cancer gene."""
-    q = """query($n:String!){ genes(name:$n, first:1){ nodes{ id name description
+def _civic(gene):
+    query = """query($n:String!){ genes(entrezSymbols:[$n], first:1){ nodes{ id name description
              variants(first:50){ nodes{ id name } } } } }"""
-    _out(_gql("https://civicdb.org/api/graphql", q, {"n": a.gene}))
+    return _gql("https://civicdb.org/api/graphql", query, {"n": gene})
+
+
+def cmd_civic(a):
+    _out(_civic(a.gene))
 
 
 # =========================================================== gene regulation
@@ -900,18 +929,22 @@ def cmd_chebi(a):
     _out(res)
 
 
-def cmd_bindingdb(a):
-    """BindingDB: measured affinities (Ki/Kd/IC50/EC50) for a UniProt target."""
-    res = _get("https://bindingdb.org/axis2/services/BDBService/getLigandsByUniprots",
-               {"uniprot": a.accession, "code": 0, "response": "application/json"})
-    _out(res)
+def _bindingdb(accession):
+    return _get("https://www.bindingdb.org/rest/getLigandsByUniprots",
+                {"uniprot": accession, "response": "application/json"})
 
+def cmd_bindingdb(a):
+    _out(_bindingdb(a.accession))
+
+def _rhea(query, limit):
+    body = _get("https://www.rhea-db.org/rhea",
+                {"query": query, "columns": "rhea-id,equation", "format": "tsv", "limit": limit},
+                accept="text/tab-separated-values", raw=True)
+    return [{"id": row["Reaction identifier"], "equation": row["Equation"]}
+            for row in csv.DictReader(io.StringIO(body), delimiter="\t")]
 
 def cmd_rhea(a):
-    """Rhea: biochemical reactions for a compound or EC number."""
-    res = _get("https://www.ebi.ac.uk/rhea/rhea-ws/rest/1.0/ws/reaction",
-               {"q": a.query, "format": "json", "limit": a.n})
-    _out(res)
+    _out(_rhea(a.query, a.n))
 
 
 def cmd_chembl(a):
@@ -1107,12 +1140,12 @@ CHECKS = [
     ("metabolights", "datasets", lambda: _get("https://www.ebi.ac.uk/metabolights/ws/studies")),
     ("mgnify", "datasets", lambda: _get("https://www.ebi.ac.uk/metagenomics/api/v1/studies", {"page_size": 1})),
     ("gtex", "expression", lambda: _get("https://gtexportal.org/api/v2/reference/gene", {"geneId": "TP53"})),
-    ("cellxgene", "expression", lambda: _get("https://api.cellxgene.cziscience.com/cellguide/v1/cell_types")),
+    ("cellxgene", "expression", lambda: _cell_types()["CL:0000057"]["name"] == "fibroblast"),
     ("gnomad", "human genetics", lambda: _gql(GNOMAD, "{ gene(gene_symbol:\"TP53\", reference_genome:GRCh38){ gene_id } }")),
-    ("gwas_catalog", "human genetics", lambda: _get("https://www.ebi.ac.uk/gwas/rest/api/singleNucleotidePolymorphisms/rs7329174")),
-    ("clingen", "human genetics", lambda: _get("https://search.clinicalgenome.org/kb/genes/HGNC:11998", {"format": "json"})),
+    ("gwas_catalog", "human genetics", lambda: _gwas("rs7329174", None, 1)[0]["association_id"]),
+    ("clingen", "human genetics", lambda: _clingen("HGNC:11998")),
     ("cbioportal", "cancer", lambda: _get(f"{CBIO}/genes/TP53")),
-    ("civic", "cancer", lambda: _gql("https://civicdb.org/api/graphql", "{ genes(name:\"BRAF\", first:1){ nodes{ id name } } }")),
+    ("civic", "cancer", lambda: _civic("BRAF")["genes"]["nodes"][0]["name"] == "BRAF"),
     ("jaspar", "regulation", lambda: _get("https://jaspar.elixir.no/api/v1/matrix/", {"search": "SMAD3", "format": "json", "page_size": 1})),
     ("ucsc", "regulation", lambda: _get("https://api.genome.ucsc.edu/list/ucscGenomes")),
     ("rfam", "regulation", lambda: _get("https://rfam.org/family/RF00005", {"content-type": "application/json"})),
@@ -1121,8 +1154,8 @@ CHECKS = [
     ("emdb", "structure", lambda: _get("https://www.ebi.ac.uk/emdb/api/search/ribosome", {"rows": 1})),
     ("pubchem", "chemistry", lambda: _ncbi(f"{PUG}/compound/name/aspirin/property/MolecularFormula/JSON")),
     ("chebi", "chemistry", lambda: _get("https://www.ebi.ac.uk/chebi/backend/api/public/es_search/", {"term": "water", "size": 1, "page": 1})),
-    ("bindingdb", "chemistry", lambda: _get("https://bindingdb.org/axis2/services/BDBService/getLigandsByUniprots", {"uniprot": "P04637", "code": 0, "response": "application/json"})),
-    ("rhea", "chemistry", lambda: _get("https://www.ebi.ac.uk/rhea/rhea-ws/rest/1.0/ws/reaction", {"q": "CHEBI:15377", "format": "json", "limit": 1})),
+    ("bindingdb", "chemistry", lambda: _bindingdb("P04637")["getLindsByUniprotsResponse"]["affinities"][0]["monomerid"]),
+    ("rhea", "chemistry", lambda: _rhea("CHEBI:15377", 1)[0]["id"].startswith("RHEA:")),
     ("chembl", "chemistry", lambda: _get("https://www.ebi.ac.uk/chembl/api/data/molecule/search.json", {"q": "aspirin", "limit": 1})),
     ("opentargets", "drugs", lambda: _gql(OT, '{ search(queryString:"fibrosis", entityNames:["disease"]){ hits{ id } } }')),
     ("openfda", "drugs", lambda: _get("https://api.fda.gov/drug/label.json", {"search": 'openfda.generic_name:"aspirin"', "limit": 1})),

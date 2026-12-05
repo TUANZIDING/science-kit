@@ -15,5 +15,5 @@ abstract: >-
   science databases.
 keywords: [research, biomedical, literature, reproducibility, bioinformatics, AI agents]
 license: MIT
-version: 0.3.0
-date-released: 2026-12-05
+version: 0.3.1
+date-released: 2026-12-06

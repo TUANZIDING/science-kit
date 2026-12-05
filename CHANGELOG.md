@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 — 2026-12-06
+
+- Restore CELLxGENE Cell Guide metadata, GWAS Catalog v2 associations, ClinGen curation records, CIViC gene queries, BindingDB affinities and Rhea reactions.
+- On Apple Silicon macOS, supplement Python’s default TLS trust store with the existing Homebrew CA bundle when available. This restores verified HTTPS access to ClinGen, UCSC and RCSB PDB on affected installations.
+- Exercise the updated data queries in the built-in database self-check.
+
 ## 0.3.0 — 2026-12-05
 
 **NSFC / 国家自然科学基金**
