@@ -1,174 +1,113 @@
-# Science Kit — 科研插件（Claude Code + Codex 通用）
+<p align="center"><img src="docs/images/科研证据工作台v1.0.jpg" width="100%" alt="从期刊文献、核查用的放大镜到记录分析结果的研究笔记"></p>
 
-把 **Claude Science 的全部技能**打包成一个在 **Claude Code** 和 **OpenAI Codex** 上都能安装的开源插件：30 个技能 + 一个零依赖的 Python 命令行工具（75 个子命令，覆盖 45+ 个公共科学数据库）。
+<h1 align="center">科研工具箱 · Science Kit</h1>
+<p align="center">在 Codex 或 Claude Code 中检索文献、核对引文，沿着分析脚本找到报告中每个数字的出处。</p>
+<p align="center"><a href="README.md">简体中文</a> · <a href="docs/English-v1.0.md">English</a></p>
+<p align="center"><a href="https://github.com/TUANZIDING/science-kit/releases/latest"><img src="https://img.shields.io/github/v/release/TUANZIDING/science-kit" alt="GitHub Release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-19766d" alt="MIT"></a></p>
+<p align="center"><a href="#use-cases">使用场景</a> · <a href="#examples">示例</a> · <a href="#quick-start">快速开始</a> · <a href="#workflow">工作流</a> · <a href="#coverage">能力与数据源</a> · <a href="#contribute">参与共创</a></p>
 
-核心原则：**每条引用都要在数据库里核实过，每个数字都要来自真正跑过的代码。**
+<a id="use-cases"></a>
 
-A portable, open-source port of Claude Science's skill set that installs in both Claude Code and Codex.
+## 使用场景
 
-> **独立开源项目，与 Anthropic 无关**，不是 Claude Science 的源码，也未获其背书。这是按其公开技能清单重新实现的可移植版本。
-> 完整声明见 [DISCLAIMER.md](DISCLAIMER.md)，数据源条款见 [DATA_SOURCES.md](DATA_SOURCES.md)。
+| 研究中遇到的问题 | 可以从哪里开始 |
+|---|---|
+| 综述草稿里的一条引用能否支持原句？ | 用 [citation-check](plugins/science-kit/skills/sci-core-citation-check/SKILL.md) 匹配 DOI 或 PMID，检查题名、年份和撤稿标记，再回到原文核对论断。 |
+| TGFBR2 与肌肉纤维化有哪些公开数据？ | 用 [gene-protein-lookup](plugins/science-kit/skills/sci-bio-gene-protein-lookup/SKILL.md) 定位基因，再通过 [omics-datasets](plugins/science-kit/skills/sci-bio-omics-datasets/SKILL.md) 找 GEO、PRIDE 等数据记录。 |
+| 准备把结果交给合作者复算？ | 用 [report](plugins/science-kit/skills/sci-core-report/SKILL.md) 核对数字来源，再用 [export](plugins/science-kit/skills/sci-core-export/SKILL.md) 整理脚本、依赖和文件哈希。 |
 
-## 安装 Install
+<a id="examples"></a>
 
-### Codex (CLI / App)
-```bash
+## 示例
+
+仓库附带三组有参考答案的模拟练习。可先独立分析，再用 [`examples.py check`](plugins/science-kit/scripts/examples.py) 核对结果。
+
+| RNA-seq | 剂量–反应 | 序列比对 |
+|---|---|---|
+| 两组各 4 个重复，在 2,000 个基因中识别差异表达基因。 | 用 10 个浓度、每个浓度 3 个重复拟合曲线，估计 IC50。 | 对两条含替换与缺失的序列做全局比对，计算一致性。 |
+
+<a id="quick-start"></a>
+
+## 快速开始
+
+**Codex**
+```sh
 codex plugin marketplace add TUANZIDING/science-kit
 codex plugin add science-kit@science-kit
 ```
-或在 Codex 里 `/plugins`，在 "Science Kit" 市场标签下安装。更新：`codex plugin marketplace upgrade science-kit`。
 
-### Claude Code
-```bash
+**Claude Code**
+```sh
 claude plugin marketplace add TUANZIDING/science-kit
 claude plugin install science-kit@science-kit
 ```
-或 `/plugin marketplace add TUANZIDING/science-kit` 然后 `/plugin install science-kit@science-kit`。
-
-### 其他 agent / 手动
-```bash
-git clone https://github.com/TUANZIDING/science-kit && cd science-kit && ./install.sh
-DATA_SOURCES.md  DISCLAIMER.md  SECURITY.md  CONTRIBUTING.md  CHANGELOG.md  CITATION.cff
+安装后可在新会话中输入「用 sci-core-doctor 检查我能访问哪些数据源」。若想直接使用命令行，可从源码运行：
+```sh
+git clone https://github.com/TUANZIDING/science-kit.git
+cd science-kit
+python3 plugins/science-kit/scripts/scitools.py doctor --only europepmc
+python3 plugins/science-kit/scripts/scitools.py search "skeletal muscle fibrosis" --abstracts
 ```
-复制到 `~/.science-kit`，并把技能链接到 `~/.claude/skills`、`~/.codex/skills`、`~/.agents/skills`。
 
-**装完先跑一次自检：**
-```bash
-python3 ~/.science-kit/scripts/scitools.py doctor     # 或插件目录下的 scripts/scitools.py
+<a id="workflow"></a>
+
+## 工作流
+
+以一篇综述为例，检索结果和分析输出分别进入报告核查。团队可按研究问题选择其中一条路径。
+
+```mermaid
+flowchart TD
+    A["研究问题"]
+    B["检索文献"]
+    C["核对引用并阅读原文"]
+    D["选择公开数据集"]
+    E["运行本地分析脚本"]
+    F["核查报告中的引用与数字"]
+    G["导出复现材料"]
+    A --> B --> C --> F
+    A --> D --> E --> F
+    F --> G
 ```
-它会逐个实测 45+ 个数据库，告诉你哪些在你的网络下能用。
 
-依赖：Python ≥ 3.8 + 网络。`scitools.py` 只用标准库。分析类技能会用到 numpy/pandas/scipy/matplotlib；PDF 工具可选 `pypdfium2` 或 poppler。
+<a id="coverage"></a>
 
-## 29 个技能
+## 能力与数据源
 
-### 核心（对应 Claude Science 的 14 个）
-| 技能 | 用途 |
+[全部 30 个技能](plugins/science-kit/skills)涵盖文献、公开数据检索、分析、制图与报告。[命令行工具](plugins/science-kit/scripts/scitools.py)使用 Python 标准库，`doctor` 可逐项探测 45 个数据源。连接情况取决于当前网络与服务状态。
+
+| 任务 | 可用入口 |
 |---|---|
-| `sci-core-lit-review` | 文献综述：多轮检索 → 读原文 → 证据分级 → 逐条核实引用 |
-| `sci-core-citation-check` | 参考文献真实性、标题/年份匹配、撤稿与勘误 |
-| `sci-core-pdf-explore` | 长 PDF 解析一次、按页查询、裁图读数、提取所有编号 |
-| `sci-core-read-many` | 40+ 篇批量筛选/编码/提取，PRISMA 计数（可分片给子代理） |
-| `sci-core-analysis` | 可重复分析：脚本化、效应量+CI、多重比较、拒绝伪重复 |
-| `sci-core-figure-style` | 作图正确性与可读性规范（+ `assets/sci.mplstyle`） |
-| `sci-core-figure-composer` | 多面板主图：claim → 分镜 → 构建 → 对抗式审阅循环 |
-| `sci-core-figure-review` | 以责任编辑视角审阅全文图表、重排故事线 |
-| `sci-core-report` | 每个数字脚注到产生它的脚本与输出文件 |
-| `sci-core-final` | 定稿检查（自动校验 + 人工判断清单） |
-| `sci-core-export` | 打包给合作者：README + notebook + 锁定依赖 + 哈希 |
-| `sci-core-doctor` | 环境与数据库连通性自检 |
-| `sci-core-examples` | 三个带标准答案的演示（RNA-seq / 量效 / 序列比对） |
-| `sci-core-grants-gov` | Grants.gov 美国联邦基金机会与截止日期 |
-| `sci-cn-nsfc` | 国自然：方向资助格局、基金号产出、学部归属（经文献致谢） |
+| 文献和引文 | `search`、`paper`、`citecheck`、`fulltext` |
+| 基因、单细胞、遗传与结构 | `gene`、`cellguide`、`gwas`、`clingen`、`pdb` |
+| 生化与药物 | `bindingdb`、`rhea`、`chembl`、`drug` |
+| 临床试验与科研资助 | `trials`、`endpoints`、`grants`、`reporter`、`nsfc` |
 
-### 领域（对应 Claude Science 的 12 个领域插件）
-| 技能 | 数据源 |
-|---|---|
-| `sci-bio-literature` | PubMed、PMC、Europe PMC、bioRxiv/medRxiv、arXiv、OpenAlex |
-| `sci-bio-gene-protein-lookup` | MyGene、Ensembl、VEP、UniProt、InterPro、QuickGO、HPA、OLS、Antibody Registry |
-| `sci-bio-pathways` | Reactome、STRING、IntAct、Complex Portal |
-| `sci-bio-omics-datasets` | GEO、ArrayExpress、PRIDE、MetaboLights、MGnify |
-| `sci-bio-single-cell` | scvi-tools/scanpy 流程、CZ CELLxGENE、GTEx（含 eQTL） |
-| `sci-bio-human-genetics` | gnomAD、GWAS Catalog、FinnGen、ClinGen |
-| `sci-bio-cancer-genomics` | cBioPortal（TCGA/MSK-IMPACT/GENIE）、CIViC |
-| `sci-bio-gene-regulation` | JASPAR、UniBind、UCSC、Rfam |
-| `sci-biochem-protein-structure` | RCSB PDB、EMDB、AlphaFold DB |
-| `sci-biochem-protein-design` | ProteinMPNN/RFdiffusion 类请求的诚实应对与替代方案 |
-| `sci-chem-small-molecules` | PubChem、ChEBI、BindingDB、Rhea、ChEMBL |
-| `sci-chem-drug-research` | Open Targets、Drugs@FDA、openFDA 说明书 |
+国自然检索依据 Europe PMC 收录的论文基金致谢，结果仅覆盖已报送资助信息的出版物。[国家自然科学基金项目查询](https://kd.nsfc.cn/)可用于核对正式立项信息。
 
-### 额外（Claude Science 没有的）
-| 技能 | 用途 |
-|---|---|
-| `sci-clinical-trials` | ClinicalTrials.gov 检索、终点对标、研究者与中心、入排标准 |
-| `sci-paper-reader` | 单篇论文精读：设计、逐图解读、方法学批评 |
-| `sci-topic-selection` | 3–5 个候选选题 + 创新性/意义/可行性评分 + 实验设计大纲 |
+<details><summary>手动安装、运行环境与配置</summary>
 
-斜杠命令：`/sci-review`、`/sci-check`、`/sci-doctor`、`/sci-topic`。子代理：`reader`（供 `sci-core-read-many` 分片使用）。
+在仓库根目录执行 `./install.sh` 可复制插件到 `~/.science-kit`，并在三个 agent 技能目录建立链接。脚本会替换已有的目标安装目录。分析示例需要 NumPy，其他分析与 PDF 任务依技能说明配置。批量查询前请设置联系邮箱。
 
-## 命令行工具
-
-```bash
-S="python3 plugins/science-kit/scripts/scitools.py"   # 62 个子命令，全部输出 JSON
-$S doctor                                   # 先跑这个
-$S search "TGFBR2 fibro-adipogenic progenitors" --since 2018 --abstracts
-$S paper 10.1038/nature12373                # DOI/PMID/PMCID/标题 → 元数据 + 撤稿标记
-$S citecheck refs.txt                       # 批量核实参考文献
-$S fulltext PMC3814315 --out paper.txt
-$S gene TGFBR2 ; $S protein P37173 ; $S vep --rsid rs699 ; $S go P37173
-$S pathways "TGFBR2,SMAD2,SMAD3" ; $S string "TGFBR2,SMAD2" ; $S intact TGFBR2
-$S gnomad --gene TGFBR2 ; $S gwas --rsid rs699 ; $S cbioportal --gene TP53
-$S gtex TGFBR2 ; $S geo "muscle fibrosis" ; $S pride "fibrosis"
-$S pdb "TGF-beta receptor" ; $S alphafold P37173 ; $S jaspar SMAD3
-$S pubchem aspirin ; $S chembl pirfenidone ; $S drug pirfenidone
-$S trials --condition "pulmonary fibrosis" --status RECRUITING
-$S grants "muscle fibrosis" ; $S reporter "radiation fibrosis"
-$S nsfc --query "muscle fibrosis" --since 2021   # 国自然资助格局（经文献致谢）
-$S nsfc --grant 82470499                          # 某基金号的论文产出
-$S idconvert "23903748,PMC3814315" ; $S related 23903748 ; $S published 10.1101/2020.01.01.891234
-$S endpoints "idiopathic pulmonary fibrosis" ; $S investigators "pulmonary fibrosis"
-$S faers nintedanib --count ; $S recalls valsartan ; $S device pacemaker --kind 510k
+```sh
+export SCITOOLS_EMAIL="you@university.edu"
+export SCITOOLS_TIMEOUT=60
 ```
 
-```bash
-python3 scripts/pdfx.py index paper.pdf          # 长 PDF：解析一次
-python3 scripts/pdfx.py scan paper_pdfx --pattern accession
-python3 scripts/report_check.py reports/x.md --citations   # 定稿前自动校验
-python3 scripts/export.py analysis/demo          # 打包给合作者
-python3 scripts/examples.py make all --out examples/
+可用 `SCITOOLS_NCBI_API_KEY` 配置自己的 NCBI 密钥。更新 Codex 插件市场后，再安装最新版本：
+```sh
+codex plugin marketplace upgrade science-kit
+codex plugin add science-kit@science-kit
 ```
+</details>
 
-**跑大批量前请设置联系邮箱** —— NCBI 的使用政策要求每个请求带上 `tool` 和 `email`，
-并限速 3 次/秒（有 API key 则 10 次/秒）。`scitools` 已内置限速，邮箱和 key 由你提供：
+<a id="contribute"></a>
 
-```bash
-export SCITOOLS_EMAIL=you@university.edu      # 同时用于 Crossref/OpenAlex 礼貌池
-export SCITOOLS_NCBI_API_KEY=...              # 可选，把 NCBI 限额提到 10 次/秒
-export SCITOOLS_TIMEOUT=60                    # 可选
-```
+## 参与共创
 
-各数据源的条款、许可与归属见 [DATA_SOURCES.md](DATA_SOURCES.md)。
+提交数据源问题时，请附上子命令、公开查询词和报错信息。 [Issues](https://github.com/TUANZIDING/science-kit/issues)
 
-## 关于 NSFC 检索
+[贡献指南](CONTRIBUTING.md) · [数据源与许可](DATA_SOURCES.md) · [安全说明](SECURITY.md) · [更新记录](CHANGELOG.md) · [引用方式](CITATION.cff) · [项目声明](DISCLAIMER.md)
 
-`scitools nsfc` 走的是 **Europe PMC 索引的基金致谢**，不是 NSFC 官方门户。
-官方门户的检索接口返回加密数据、部分系统有验证码和登录，本工具不会去解密或绕过。
-因此它只能看到"出版商报送了基金信息的论文"，给出的是**下限而非全集**；
-权威立项信息请到 <https://kd.nsfc.cn/> 手工检索。
+Science Kit 参照 Claude Science 的公开技能清单独立实现，由本地脚本访问公共数据库。涉及医学的输出仅供科研参考。
 
-## 与 Claude Science 的差异
-
-- **没有**云端计算内核、notebook 托管执行、Claude Science 的 MCP 服务器。这里用 skills + 本地脚本实现同样的工作流。
-- 不运行任何 GPU 模型（AlphaFold、ProteinMPNN、RFdiffusion、ESM、scGPT 等）。相关技能会**明说做不到**并给出替代路径，而不是编造结果。
-- 数据库通过公开 REST/GraphQL 接口直连，没有 Arca 这类聚合层。
-- 技能名基本与 Claude Science 对齐，便于对照。
-- 额外补了 Claude Science 的 MCP 服务器里有、本插件 v0.2 还缺的能力：ID 互转、相关文献、
-  自由文本引文匹配、预印本是否已发表、试验终点对标、研究者与中心、入排标准、
-  FDA 不良事件/召回/器械记录、ChEMBL 计算性质。
-
-## 声明
-
-- [DISCLAIMER.md](DISCLAIMER.md) —— 与 Anthropic 无关；非医疗/临床建议；无担保。
-- [DATA_SOURCES.md](DATA_SOURCES.md) —— 45+ 数据源的条款、许可、归属与速率要求。
-- [SECURITY.md](SECURITY.md) —— 漏洞报告，以及让 agent 跑本插件时需要注意什么。
-- [CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md) · [CITATION.cff](CITATION.cff)
-
-## 仓库结构
-
-```
-.claude-plugin/marketplace.json      # Claude Code 市场
-.agents/plugins/marketplace.json     # Codex 市场
-plugins/science-kit/
-  .claude-plugin/plugin.json         # Claude Code 清单
-  .codex-plugin/plugin.json          # Codex 清单
-  skills/<30>/SKILL.md
-  commands/  agents/
-  scripts/   scitools.py pdfx.py report_check.py export.py examples.py
-  assets/    sci.mplstyle  icon.png
-install.sh
-DATA_SOURCES.md  DISCLAIMER.md  SECURITY.md  CONTRIBUTING.md  CHANGELOG.md  CITATION.cff
-```
-
-## License
-
-MIT
+<p align="center"><a href="https://github.com/TUANZIDING">TUANZIDING</a> · <a href="LICENSE">MIT</a> · 主图为 ImageGen 生成的概念插画</p>
