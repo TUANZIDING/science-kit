@@ -1,7 +1,7 @@
 {
   "name": "science-kit",
-  "version": "0.4.0",
-  "description": "Open-source research skills for Claude Code and Codex: 30 skills covering verified literature review, citation and retraction checking, reproducible analysis, publication figures, traceable reports, gene/protein/pathway/variant/cancer/structure/chemistry/drug/trial records, NSFC and US federal funding landscapes, long-PDF reading, batch screening and topic selection, over 45+ public databases.",
+  "version": "0.5.0",
+  "description": "Open-source research skills for Claude Code and Codex: 31 skills covering verified literature review, citation and retraction checking, CONSORT/STROBE/TRIPOD+AI reporting checks, reproducible analysis, publication figures, traceable reports, gene/protein/pathway/variant/cancer/structure/chemistry/drug/trial records, NSFC and US federal funding landscapes, long-PDF reading, batch screening and topic selection, over 45+ public databases.",
   "author": {
     "name": "TUANZIDING",
     "url": "https://github.com/TUANZIDING"
@@ -30,7 +30,7 @@
   "interface": {
     "displayName": "Science Kit",
     "shortDescription": "Verified literature, reproducible analysis and research lookups",
-    "longDescription": "30 research skills (scope informed by public scientific-agent skill lists), plus scitools.py: a dependency-free CLI with 74 commands over Europe PMC, Crossref, OpenAlex, arXiv, bioRxiv, Ensembl, UniProt, InterPro, QuickGO, Human Protein Atlas, Reactome, STRING, IntAct, GEO, PRIDE, GTEx, gnomAD, GWAS Catalog, cBioPortal, CIViC, JASPAR, UCSC, RCSB PDB, AlphaFold DB, PubChem, ChEMBL, Open Targets, openFDA, ClinicalTrials.gov, Grants.gov, NIH RePORTER and NSFC funding acknowledgements. Every citation is resolved against a database; every number comes from code that ran. Independent open-source project, not affiliated with Anthropic.",
+    "longDescription": "31 research skills (scope informed by public scientific-agent skill lists), plus scitools.py: a dependency-free CLI with 74 commands over Europe PMC, Crossref, OpenAlex, arXiv, bioRxiv, Ensembl, UniProt, InterPro, QuickGO, Human Protein Atlas, Reactome, STRING, IntAct, GEO, PRIDE, GTEx, gnomAD, GWAS Catalog, cBioPortal, CIViC, JASPAR, UCSC, RCSB PDB, AlphaFold DB, PubChem, ChEMBL, Open Targets, openFDA, ClinicalTrials.gov, Grants.gov, NIH RePORTER and NSFC funding acknowledgements. Every citation is resolved against a database; every number comes from code that ran. Independent open-source project, not affiliated with Anthropic.",
     "developerName": "TUANZIDING",
     "category": "Research",
     "capabilities": [
@@ -41,6 +41,7 @@
     "defaultPrompt": [
       "Review the literature on TGFBR2 in fibro-adipogenic progenitors and verify every citation",
       "Check whether the references in draft.md are real and not retracted",
+      "Check manuscript.docx against STROBE and list what is missing before submission",
       "查一下放疗后肌肉纤维化方向 NSFC 近五年资助了哪些项目",
       "Run the science-kit doctor and tell me what is missing"
     ],

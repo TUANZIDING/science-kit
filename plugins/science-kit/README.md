@@ -1,6 +1,6 @@
 # Science Kit — 科研插件（Claude Code + Codex 通用）
 
-一个在 **Claude Code** 和 **OpenAI Codex** 上都能安装的开源科研插件：30 个技能 + 一个零依赖的 Python 命令行工具（74 个子命令，覆盖 45+ 个公共科学数据库）。
+一个在 **Claude Code** 和 **OpenAI Codex** 上都能安装的开源科研插件：31 个技能 + 一个零依赖的 Python 命令行工具（74 个子命令，覆盖 45+ 个公共科学数据库）。
 
 核心原则：**每条引用都要在数据库里核实过，每个数字都要来自真正跑过的代码。**
 
@@ -40,7 +40,7 @@ python3 ~/.science-kit/scripts/scitools.py doctor     # 或插件目录下的 sc
 
 依赖：Python ≥ 3.8 + 网络。`scitools.py` 只用标准库。分析类技能会用到 numpy/pandas/scipy/matplotlib；PDF 工具可选 `pypdfium2` 或 poppler。
 
-## 30 个技能
+## 31 个技能
 
 ### 核心（参照 Claude Science 的 14 个核心技能）
 | 技能 | 用途 |
@@ -83,8 +83,9 @@ python3 ~/.science-kit/scripts/scitools.py doctor     # 或插件目录下的 sc
 | `sci-clinical-trials` | ClinicalTrials.gov 检索、终点对标、研究者与中心、入排标准 |
 | `sci-paper-reader` | 单篇论文精读：设计、逐图解读、方法学批评 |
 | `sci-topic-selection` | 3–5 个候选选题 + 创新性/意义/可行性评分 + 实验设计大纲 |
+| `sci-clinical-reporting-check` | 按 CONSORT 2025 / STROBE / TRIPOD+AI 逐条自查稿件，每条“已报告”都要引用稿件原句，输出清单和修改清单 |
 
-斜杠命令：`/sci-review`、`/sci-check`、`/sci-doctor`、`/sci-topic`。子代理：`reader`（供 `sci-core-read-many` 分片使用）。
+斜杠命令：`/sci-review`、`/sci-check`、`/sci-doctor`、`/sci-topic`、`/sci-guideline`。子代理：`reader`（供 `sci-core-read-many` 分片使用）。
 
 ## 命令行工具
 

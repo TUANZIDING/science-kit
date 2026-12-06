@@ -1,0 +1,561 @@
+{
+ "id": "consort-2025",
+ "name": "CONSORT 2025",
+ "for": "Randomised trials (parallel-group; see extensions for cluster, crossover, non-inferiority, etc.)",
+ "citation": "Hopewell S, Chan AW, Collins GS, et al. CONSORT 2025 Statement: updated guideline for reporting randomised trials. BMJ 2025;389:e081123. doi:10.1136/bmj-2024-081123",
+ "license": "CC BY 4.0 (item text reproduced verbatim from the published checklist)",
+ "official_checklist": "https://www.equator-network.org/reporting-guidelines/consort/",
+ "notes": "Read with the CONSORT 2025 Explanation and Elaboration / Expanded Checklist. Abstracts: CONSORT for Abstracts.",
+ "items": [
+  {
+   "id": "1a",
+   "section": "Title and abstract",
+   "topic": "Title",
+   "text": "Identification as a randomised trial",
+   "keywords": [
+    "randomised",
+    "randomized",
+    "trial"
+   ]
+  },
+  {
+   "id": "1b",
+   "section": "Title and abstract",
+   "topic": "Structured abstract",
+   "text": "Structured summary of the trial design, methods, results, and conclusions",
+   "keywords": [
+    "abstract",
+    "background",
+    "methods",
+    "results",
+    "conclusions"
+   ]
+  },
+  {
+   "id": "2",
+   "section": "Open science",
+   "topic": "Trial registration",
+   "text": "Name of trial registry, identifying number (with URL) and date of registration",
+   "keywords": [
+    "registered",
+    "registration",
+    "registry",
+    "NCT",
+    "ChiCTR",
+    "ISRCTN",
+    "clinicaltrials.gov"
+   ]
+  },
+  {
+   "id": "3",
+   "section": "Open science",
+   "topic": "Protocol and statistical analysis plan",
+   "text": "Where the trial protocol and statistical analysis plan can be accessed",
+   "keywords": [
+    "protocol",
+    "statistical analysis plan",
+    "SAP",
+    "supplement"
+   ]
+  },
+  {
+   "id": "4",
+   "section": "Open science",
+   "topic": "Data sharing",
+   "text": "Where and how the individual de-identified participant data (including data dictionary), statistical code and any other materials can be accessed",
+   "keywords": [
+    "data sharing",
+    "data availability",
+    "available on request",
+    "de-identified",
+    "code",
+    "repository"
+   ]
+  },
+  {
+   "id": "5a",
+   "section": "Open science",
+   "topic": "Funding",
+   "text": "Sources of funding and other support (eg, supply of drugs), and role of funders in the design, conduct, analysis and reporting of the trial",
+   "keywords": [
+    "funding",
+    "funded",
+    "grant",
+    "role of the funder",
+    "sponsor"
+   ]
+  },
+  {
+   "id": "5b",
+   "section": "Open science",
+   "topic": "Conflicts of interest",
+   "text": "Financial and other conflicts of interest of the manuscript authors",
+   "keywords": [
+    "conflict of interest",
+    "competing interest",
+    "declare",
+    "disclosure"
+   ]
+  },
+  {
+   "id": "6",
+   "section": "Introduction",
+   "topic": "Background and rationale",
+   "text": "Scientific background and rationale",
+   "keywords": [
+    "background",
+    "rationale",
+    "however",
+    "unknown",
+    "evidence"
+   ]
+  },
+  {
+   "id": "7",
+   "section": "Introduction",
+   "topic": "Objectives",
+   "text": "Specific objectives related to benefits and harms",
+   "keywords": [
+    "objective",
+    "aim",
+    "we aimed",
+    "hypothes"
+   ]
+  },
+  {
+   "id": "8",
+   "section": "Methods",
+   "topic": "Patient and public involvement",
+   "text": "Details of patient or public involvement in the design, conduct and reporting of the trial",
+   "keywords": [
+    "patient and public involvement",
+    "public involvement",
+    "PPI",
+    "patient partner"
+   ]
+  },
+  {
+   "id": "9",
+   "section": "Methods",
+   "topic": "Trial design",
+   "text": "Description of trial design including type of trial (eg, parallel group, crossover), allocation ratio, and framework (eg, superiority, equivalence, non-inferiority, exploratory)",
+   "keywords": [
+    "parallel",
+    "crossover",
+    "allocation ratio",
+    "1:1",
+    "superiority",
+    "non-inferiority",
+    "equivalence"
+   ]
+  },
+  {
+   "id": "10",
+   "section": "Methods",
+   "topic": "Changes to trial protocol",
+   "text": "Important changes to the trial after it commenced including any outcomes or analyses that were not prespecified, with reason",
+   "keywords": [
+    "change",
+    "amend",
+    "deviation",
+    "not prespecified",
+    "post hoc"
+   ]
+  },
+  {
+   "id": "11",
+   "section": "Methods",
+   "topic": "Trial setting",
+   "text": "Settings (eg, community, hospital) and locations (eg, countries, sites) where the trial was conducted",
+   "keywords": [
+    "hospital",
+    "centre",
+    "center",
+    "site",
+    "setting",
+    "conducted at"
+   ]
+  },
+  {
+   "id": "12a",
+   "section": "Methods",
+   "topic": "Eligibility criteria (participants)",
+   "text": "Eligibility criteria for participants",
+   "keywords": [
+    "inclusion criteria",
+    "exclusion criteria",
+    "eligible",
+    "eligibility"
+   ]
+  },
+  {
+   "id": "12b",
+   "section": "Methods",
+   "topic": "Eligibility criteria (sites, providers)",
+   "text": "If applicable, eligibility criteria for sites and for individuals delivering the interventions (eg, surgeons, physiotherapists)",
+   "keywords": [
+    "surgeons",
+    "experience",
+    "trained",
+    "certified",
+    "sites were eligible"
+   ]
+  },
+  {
+   "id": "13",
+   "section": "Methods",
+   "topic": "Intervention and comparator",
+   "text": "Intervention and comparator with sufficient details to allow replication. If relevant, where additional materials describing the intervention and comparator (eg, intervention manual) can be accessed",
+   "keywords": [
+    "intervention",
+    "control group",
+    "placebo",
+    "comparator",
+    "dose",
+    "administered"
+   ]
+  },
+  {
+   "id": "14",
+   "section": "Methods",
+   "topic": "Outcomes",
+   "text": "Prespecified primary and secondary outcomes, including the specific measurement variable (eg, systolic blood pressure), analysis metric (eg, change from baseline, final value, time to event), method of aggregation (eg, median, proportion), and time point for each outcome",
+   "keywords": [
+    "primary outcome",
+    "secondary outcome",
+    "endpoint",
+    "measured at"
+   ]
+  },
+  {
+   "id": "15",
+   "section": "Methods",
+   "topic": "Harms",
+   "text": "How harms were defined and assessed (eg, systematically, non-systematically)",
+   "keywords": [
+    "adverse event",
+    "harm",
+    "safety",
+    "side effect",
+    "CTCAE"
+   ]
+  },
+  {
+   "id": "16a",
+   "section": "Methods",
+   "topic": "Sample size",
+   "text": "How sample size was determined, including all assumptions supporting the sample size calculation",
+   "keywords": [
+    "sample size",
+    "power",
+    "alpha",
+    "effect size",
+    "dropout"
+   ]
+  },
+  {
+   "id": "16b",
+   "section": "Methods",
+   "topic": "Interim analyses and stopping",
+   "text": "Explanation of any interim analyses and stopping guidelines",
+   "keywords": [
+    "interim analysis",
+    "stopping rule",
+    "data monitoring committee",
+    "DSMB"
+   ]
+  },
+  {
+   "id": "17a",
+   "section": "Methods",
+   "topic": "Randomisation: sequence generation",
+   "text": "Who generated the random allocation sequence and the method used",
+   "keywords": [
+    "random sequence",
+    "computer-generated",
+    "randomization list",
+    "randomisation list",
+    "generated by"
+   ]
+  },
+  {
+   "id": "17b",
+   "section": "Methods",
+   "topic": "Randomisation: type and restriction",
+   "text": "Type of randomisation and details of any restriction (eg, stratification, blocking and block size)",
+   "keywords": [
+    "block",
+    "stratified",
+    "stratification",
+    "minimisation",
+    "minimization"
+   ]
+  },
+  {
+   "id": "18",
+   "section": "Methods",
+   "topic": "Allocation concealment mechanism",
+   "text": "Mechanism used to implement the random allocation sequence (eg, central computer/telephone; sequentially numbered, opaque, sealed containers), describing any steps to conceal the sequence until interventions were assigned",
+   "keywords": [
+    "sealed",
+    "opaque",
+    "envelope",
+    "central",
+    "concealment",
+    "concealed"
+   ]
+  },
+  {
+   "id": "19",
+   "section": "Methods",
+   "topic": "Implementation",
+   "text": "Whether the personnel who enrolled and those who assigned participants to the interventions had access to the random allocation sequence",
+   "keywords": [
+    "enrolled",
+    "assigned",
+    "access to the sequence",
+    "independent"
+   ]
+  },
+  {
+   "id": "20a",
+   "section": "Methods",
+   "topic": "Blinding: who",
+   "text": "Who was blinded after assignment to interventions (eg, participants, care providers, outcome assessors, data analysts)",
+   "keywords": [
+    "blind",
+    "masked",
+    "double-blind",
+    "open-label",
+    "assessor"
+   ]
+  },
+  {
+   "id": "20b",
+   "section": "Methods",
+   "topic": "Blinding: how",
+   "text": "If blinded, how blinding was achieved and description of the similarity of interventions",
+   "keywords": [
+    "identical",
+    "matching placebo",
+    "indistinguishable",
+    "similar appearance"
+   ]
+  },
+  {
+   "id": "21a",
+   "section": "Methods",
+   "topic": "Statistical methods: main",
+   "text": "Statistical methods used to compare groups for primary and secondary outcomes, including harms",
+   "keywords": [
+    "statistical analysis",
+    "regression",
+    "t-test",
+    "chi-square",
+    "mixed model",
+    "hazard ratio"
+   ]
+  },
+  {
+   "id": "21b",
+   "section": "Methods",
+   "topic": "Analysis population",
+   "text": "Definition of who is included in each analysis (eg, all randomised participants), and in which group",
+   "keywords": [
+    "intention-to-treat",
+    "intention to treat",
+    "ITT",
+    "per-protocol",
+    "modified intention"
+   ]
+  },
+  {
+   "id": "21c",
+   "section": "Methods",
+   "topic": "Missing data",
+   "text": "How missing data were handled in the analysis",
+   "keywords": [
+    "missing data",
+    "multiple imputation",
+    "imputed",
+    "complete case",
+    "last observation"
+   ]
+  },
+  {
+   "id": "21d",
+   "section": "Methods",
+   "topic": "Additional analyses",
+   "text": "Methods for any additional analyses (eg, subgroup and sensitivity analyses), distinguishing prespecified from post hoc",
+   "keywords": [
+    "subgroup",
+    "sensitivity analysis",
+    "prespecified",
+    "post hoc",
+    "exploratory"
+   ]
+  },
+  {
+   "id": "22a",
+   "section": "Results",
+   "topic": "Participant flow",
+   "text": "For each group, the numbers of participants who were randomly assigned, received intended intervention, and were analysed for the primary outcome",
+   "keywords": [
+    "flow diagram",
+    "were randomly assigned",
+    "randomised",
+    "randomized",
+    "analysed",
+    "analyzed",
+    "figure 1"
+   ]
+  },
+  {
+   "id": "22b",
+   "section": "Results",
+   "topic": "Losses and exclusions",
+   "text": "For each group, losses and exclusions after randomisation, together with reasons",
+   "keywords": [
+    "lost to follow-up",
+    "withdrew",
+    "excluded",
+    "discontinued",
+    "dropped out"
+   ]
+  },
+  {
+   "id": "23a",
+   "section": "Results",
+   "topic": "Recruitment",
+   "text": "Dates defining the periods of recruitment and follow-up for outcomes of benefits and harms",
+   "keywords": [
+    "between",
+    "recruited",
+    "enrolled from",
+    "follow-up",
+    "January",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ]
+  },
+  {
+   "id": "23b",
+   "section": "Results",
+   "topic": "Trial end",
+   "text": "If relevant, why the trial ended or was stopped",
+   "keywords": [
+    "stopped early",
+    "terminated",
+    "ended",
+    "futility"
+   ]
+  },
+  {
+   "id": "24a",
+   "section": "Results",
+   "topic": "Intervention delivery",
+   "text": "Intervention and comparator as they were actually administered (eg, where appropriate, who delivered the intervention/comparator, how participants adhered, whether they were delivered as intended (fidelity))",
+   "keywords": [
+    "adherence",
+    "compliance",
+    "fidelity",
+    "received the intervention",
+    "delivered"
+   ]
+  },
+  {
+   "id": "24b",
+   "section": "Results",
+   "topic": "Concomitant care",
+   "text": "Concomitant care received during the trial for each group",
+   "keywords": [
+    "concomitant",
+    "co-intervention",
+    "rescue medication",
+    "additional treatment"
+   ]
+  },
+  {
+   "id": "25",
+   "section": "Results",
+   "topic": "Baseline data",
+   "text": "A table showing baseline demographic and clinical characteristics for each group",
+   "keywords": [
+    "baseline",
+    "table 1",
+    "characteristics",
+    "demographic"
+   ]
+  },
+  {
+   "id": "26",
+   "section": "Results",
+   "topic": "Numbers analysed, outcomes and estimation",
+   "text": "For each primary and secondary outcome, by group: the number of participants included in the analysis; the number of participants with available data at the outcome time point; result for each group, and the estimated effect size and its precision (such as 95% confidence interval); for binary outcomes, presentation of both absolute and relative effect size",
+   "keywords": [
+    "95% CI",
+    "confidence interval",
+    "difference",
+    "risk ratio",
+    "odds ratio",
+    "absolute",
+    "relative"
+   ]
+  },
+  {
+   "id": "27",
+   "section": "Results",
+   "topic": "Harms",
+   "text": "All harms or unintended events in each group",
+   "keywords": [
+    "adverse event",
+    "serious adverse",
+    "harm",
+    "complication"
+   ]
+  },
+  {
+   "id": "28",
+   "section": "Results",
+   "topic": "Ancillary analyses",
+   "text": "Any other analyses performed, including subgroup and sensitivity analyses, distinguishing pre-specified from post hoc",
+   "keywords": [
+    "subgroup",
+    "sensitivity",
+    "post hoc",
+    "exploratory"
+   ]
+  },
+  {
+   "id": "29",
+   "section": "Discussion",
+   "topic": "Interpretation",
+   "text": "Interpretation consistent with results, balancing benefits and harms, and considering other relevant evidence",
+   "keywords": [
+    "in conclusion",
+    "our findings",
+    "consistent with",
+    "suggest",
+    "interpret"
+   ]
+  },
+  {
+   "id": "30",
+   "section": "Discussion",
+   "topic": "Limitations",
+   "text": "Trial limitations, addressing sources of potential bias, imprecision, generalisability, and, if relevant, multiplicity of analyses",
+   "keywords": [
+    "limitation",
+    "bias",
+    "generalis",
+    "generaliz",
+    "multiplicity"
+   ]
+  }
+ ]
+}

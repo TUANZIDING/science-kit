@@ -36,6 +36,7 @@ class Versions(unittest.TestCase):
         self.assertEqual(mk["metadata"]["version"], v, "marketplace metadata")
         self.assertEqual(mk["plugins"][0]["version"], v, "marketplace plugin entry")
         self.assertIn(f"version: {v}", read(ROOT, "CITATION.cff"))
+        self.assertIn(f'__version__ = "{v}"', read(PLUGIN, "scripts", "guidelinecheck.py"))
         first = re.search(r"^## (\S+)", read(ROOT, "CHANGELOG.md"), re.M).group(1)
         self.assertEqual(first, v, "top CHANGELOG entry")
 

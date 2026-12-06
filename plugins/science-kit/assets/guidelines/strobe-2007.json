@@ -1,0 +1,449 @@
+{
+ "id": "strobe-2007",
+ "name": "STROBE (combined cohort, case-control, cross-sectional)",
+ "for": "Observational studies: cohort, case-control, cross-sectional",
+ "citation": "von Elm E, Altman DG, Egger M, et al. The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement. PLoS Med 2007;4(10):e296. doi:10.1371/journal.pmed.0040296",
+ "license": "Published open access under CC BY; item text from the STROBE combined checklist",
+ "official_checklist": "https://www.strobe-statement.org/checklists/",
+ "notes": "Items 8, 13, 14, 15: give information separately for cases and controls (case-control), and for exposed and unexposed groups where applicable. Extensions: RECORD (routinely collected data), STROBE-MR, STROME-ID, etc.",
+ "items": [
+  {
+   "id": "1a",
+   "section": "Title and abstract",
+   "topic": "Design in title/abstract",
+   "text": "Indicate the study's design with a commonly used term in the title or the abstract",
+   "keywords": [
+    "cohort",
+    "case-control",
+    "cross-sectional",
+    "retrospective",
+    "prospective",
+    "registry"
+   ]
+  },
+  {
+   "id": "1b",
+   "section": "Title and abstract",
+   "topic": "Abstract",
+   "text": "Provide in the abstract an informative and balanced summary of what was done and what was found",
+   "keywords": [
+    "abstract",
+    "results",
+    "conclusion"
+   ]
+  },
+  {
+   "id": "2",
+   "section": "Introduction",
+   "topic": "Background/rationale",
+   "text": "Explain the scientific background and rationale for the investigation being reported",
+   "keywords": [
+    "background",
+    "rationale",
+    "however",
+    "unknown",
+    "unclear"
+   ]
+  },
+  {
+   "id": "3",
+   "section": "Introduction",
+   "topic": "Objectives",
+   "text": "State specific objectives, including any prespecified hypotheses",
+   "keywords": [
+    "objective",
+    "aim",
+    "hypothes",
+    "we aimed"
+   ]
+  },
+  {
+   "id": "4",
+   "section": "Methods",
+   "topic": "Study design",
+   "text": "Present key elements of study design early in the paper",
+   "keywords": [
+    "study design",
+    "retrospective",
+    "prospective",
+    "cohort study",
+    "case-control",
+    "cross-sectional"
+   ]
+  },
+  {
+   "id": "5",
+   "section": "Methods",
+   "topic": "Setting",
+   "text": "Describe the setting, locations, and relevant dates, including periods of recruitment, exposure, follow-up, and data collection",
+   "keywords": [
+    "between",
+    "from",
+    "hospital",
+    "database",
+    "setting",
+    "data collection",
+    "follow-up"
+   ]
+  },
+  {
+   "id": "6a",
+   "section": "Methods",
+   "topic": "Participants",
+   "text": "Cohort study: give the eligibility criteria, and the sources and methods of selection of participants; describe methods of follow-up. Case-control study: give the eligibility criteria, and the sources and methods of case ascertainment and control selection; give the rationale for the choice of cases and controls. Cross-sectional study: give the eligibility criteria, and the sources and methods of selection of participants",
+   "keywords": [
+    "inclusion",
+    "exclusion",
+    "eligible",
+    "selected",
+    "controls",
+    "cases",
+    "follow-up"
+   ]
+  },
+  {
+   "id": "6b",
+   "section": "Methods",
+   "topic": "Matching",
+   "text": "Cohort study: for matched studies, give matching criteria and number of exposed and unexposed. Case-control study: for matched studies, give matching criteria and the number of controls per case",
+   "keywords": [
+    "matched",
+    "matching",
+    "propensity",
+    "per case"
+   ]
+  },
+  {
+   "id": "7",
+   "section": "Methods",
+   "topic": "Variables",
+   "text": "Clearly define all outcomes, exposures, predictors, potential confounders, and effect modifiers. Give diagnostic criteria, if applicable",
+   "keywords": [
+    "outcome was defined",
+    "exposure",
+    "confounder",
+    "covariate",
+    "defined as",
+    "diagnostic criteria",
+    "ICD"
+   ]
+  },
+  {
+   "id": "8",
+   "section": "Methods",
+   "topic": "Data sources/measurement",
+   "text": "For each variable of interest, give sources of data and details of methods of assessment (measurement). Describe comparability of assessment methods if there is more than one group",
+   "keywords": [
+    "measured",
+    "assessed",
+    "obtained from",
+    "records",
+    "questionnaire",
+    "database"
+   ]
+  },
+  {
+   "id": "9",
+   "section": "Methods",
+   "topic": "Bias",
+   "text": "Describe any efforts to address potential sources of bias",
+   "keywords": [
+    "bias",
+    "to minimise",
+    "to minimize",
+    "blinded",
+    "selection bias",
+    "confounding"
+   ]
+  },
+  {
+   "id": "10",
+   "section": "Methods",
+   "topic": "Study size",
+   "text": "Explain how the study size was arrived at",
+   "keywords": [
+    "sample size",
+    "study size",
+    "power",
+    "all eligible"
+   ]
+  },
+  {
+   "id": "11",
+   "section": "Methods",
+   "topic": "Quantitative variables",
+   "text": "Explain how quantitative variables were handled in the analyses. If applicable, describe which groupings were chosen and why",
+   "keywords": [
+    "continuous",
+    "categorised",
+    "categorized",
+    "cut-off",
+    "quartile",
+    "tertile",
+    "spline"
+   ]
+  },
+  {
+   "id": "12a",
+   "section": "Methods",
+   "topic": "Statistical methods",
+   "text": "Describe all statistical methods, including those used to control for confounding",
+   "keywords": [
+    "statistical analysis",
+    "regression",
+    "adjusted",
+    "multivariable",
+    "Cox",
+    "logistic"
+   ]
+  },
+  {
+   "id": "12b",
+   "section": "Methods",
+   "topic": "Subgroups and interactions",
+   "text": "Describe any methods used to examine subgroups and interactions",
+   "keywords": [
+    "subgroup",
+    "interaction",
+    "stratified",
+    "effect modification"
+   ]
+  },
+  {
+   "id": "12c",
+   "section": "Methods",
+   "topic": "Missing data",
+   "text": "Explain how missing data were addressed",
+   "keywords": [
+    "missing",
+    "imputation",
+    "imputed",
+    "complete case"
+   ]
+  },
+  {
+   "id": "12d",
+   "section": "Methods",
+   "topic": "Loss to follow-up / matching / sampling",
+   "text": "Cohort study: if applicable, explain how loss to follow-up was addressed. Case-control study: if applicable, explain how matching of cases and controls was addressed. Cross-sectional study: if applicable, describe analytical methods taking account of sampling strategy",
+   "keywords": [
+    "loss to follow-up",
+    "censored",
+    "conditional logistic",
+    "survey weight",
+    "sampling weight",
+    "complex survey"
+   ]
+  },
+  {
+   "id": "12e",
+   "section": "Methods",
+   "topic": "Sensitivity analyses",
+   "text": "Describe any sensitivity analyses",
+   "keywords": [
+    "sensitivity analysis",
+    "robust"
+   ]
+  },
+  {
+   "id": "13a",
+   "section": "Results",
+   "topic": "Participants: numbers",
+   "text": "Report numbers of individuals at each stage of study (eg numbers potentially eligible, examined for eligibility, confirmed eligible, included in the study, completing follow-up, and analysed)",
+   "keywords": [
+    "were included",
+    "were excluded",
+    "eligible",
+    "flow",
+    "figure 1",
+    "analysed",
+    "analyzed"
+   ]
+  },
+  {
+   "id": "13b",
+   "section": "Results",
+   "topic": "Participants: non-participation",
+   "text": "Give reasons for non-participation at each stage",
+   "keywords": [
+    "excluded because",
+    "reasons",
+    "declined",
+    "missing"
+   ]
+  },
+  {
+   "id": "13c",
+   "section": "Results",
+   "topic": "Flow diagram",
+   "text": "Consider use of a flow diagram",
+   "keywords": [
+    "flow diagram",
+    "flowchart",
+    "flow chart",
+    "figure 1"
+   ]
+  },
+  {
+   "id": "14a",
+   "section": "Results",
+   "topic": "Descriptive data",
+   "text": "Give characteristics of study participants (eg demographic, clinical, social) and information on exposures and potential confounders",
+   "keywords": [
+    "baseline",
+    "characteristics",
+    "table 1",
+    "demographic"
+   ]
+  },
+  {
+   "id": "14b",
+   "section": "Results",
+   "topic": "Missing data per variable",
+   "text": "Indicate number of participants with missing data for each variable of interest",
+   "keywords": [
+    "missing",
+    "unknown",
+    "not available"
+   ]
+  },
+  {
+   "id": "14c",
+   "section": "Results",
+   "topic": "Follow-up time",
+   "text": "Cohort study: summarise follow-up time (eg, average and total amount)",
+   "keywords": [
+    "median follow-up",
+    "person-years",
+    "follow-up time"
+   ]
+  },
+  {
+   "id": "15",
+   "section": "Results",
+   "topic": "Outcome data",
+   "text": "Cohort study: report numbers of outcome events or summary measures over time. Case-control study: report numbers in each exposure category, or summary measures of exposure. Cross-sectional study: report numbers of outcome events or summary measures",
+   "keywords": [
+    "events",
+    "incidence",
+    "prevalence",
+    "cases",
+    "occurred"
+   ]
+  },
+  {
+   "id": "16a",
+   "section": "Results",
+   "topic": "Main results",
+   "text": "Give unadjusted estimates and, if applicable, confounder-adjusted estimates and their precision (eg, 95% confidence interval). Make clear which confounders were adjusted for and why they were included",
+   "keywords": [
+    "95% CI",
+    "adjusted",
+    "unadjusted",
+    "crude",
+    "odds ratio",
+    "hazard ratio",
+    "risk ratio"
+   ]
+  },
+  {
+   "id": "16b",
+   "section": "Results",
+   "topic": "Category boundaries",
+   "text": "Report category boundaries when continuous variables were categorized",
+   "keywords": [
+    "cut-off",
+    "range",
+    "quartile",
+    "≥",
+    "<"
+   ]
+  },
+  {
+   "id": "16c",
+   "section": "Results",
+   "topic": "Absolute risk",
+   "text": "If relevant, consider translating estimates of relative risk into absolute risk for a meaningful time period",
+   "keywords": [
+    "absolute risk",
+    "risk difference",
+    "number needed",
+    "per 1000",
+    "per 100 000"
+   ]
+  },
+  {
+   "id": "17",
+   "section": "Results",
+   "topic": "Other analyses",
+   "text": "Report other analyses done (eg analyses of subgroups and interactions, and sensitivity analyses)",
+   "keywords": [
+    "subgroup",
+    "sensitivity",
+    "interaction"
+   ]
+  },
+  {
+   "id": "18",
+   "section": "Discussion",
+   "topic": "Key results",
+   "text": "Summarise key results with reference to study objectives",
+   "keywords": [
+    "in this study",
+    "we found",
+    "our findings",
+    "main finding"
+   ]
+  },
+  {
+   "id": "19",
+   "section": "Discussion",
+   "topic": "Limitations",
+   "text": "Discuss limitations of the study, taking into account sources of potential bias or imprecision. Discuss both direction and magnitude of any potential bias",
+   "keywords": [
+    "limitation",
+    "bias",
+    "underestimate",
+    "overestimate",
+    "residual confounding"
+   ]
+  },
+  {
+   "id": "20",
+   "section": "Discussion",
+   "topic": "Interpretation",
+   "text": "Give a cautious overall interpretation of results considering objectives, limitations, multiplicity of analyses, results from similar studies, and other relevant evidence",
+   "keywords": [
+    "consistent with",
+    "previous studies",
+    "suggest",
+    "interpret",
+    "may"
+   ]
+  },
+  {
+   "id": "21",
+   "section": "Discussion",
+   "topic": "Generalisability",
+   "text": "Discuss the generalisability (external validity) of the study results",
+   "keywords": [
+    "generalis",
+    "generaliz",
+    "external validity",
+    "other populations"
+   ]
+  },
+  {
+   "id": "22",
+   "section": "Other information",
+   "topic": "Funding",
+   "text": "Give the source of funding and the role of the funders for the present study and, if applicable, for the original study on which the present article is based",
+   "keywords": [
+    "funding",
+    "funded",
+    "grant",
+    "role of the funder"
+   ]
+  }
+ ]
+}

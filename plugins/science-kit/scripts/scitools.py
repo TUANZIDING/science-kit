@@ -13,6 +13,7 @@ exit code, so "no hits" is distinguishable from "the lookup failed".
 from __future__ import annotations
 
 import hashlib
+import html
 import unicodedata
 
 import argparse
@@ -28,7 +29,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 UA = f"science-kit/{__version__} (+https://github.com/TUANZIDING/science-kit)"
 # This macOS Python installation has an older default root store.
 _TLS_CONTEXT = ssl.create_default_context()
@@ -305,9 +306,11 @@ def cmd_fulltext(a):
     doc = ("# " + (title.group(1) if title else val) + "\n\n"
            + (abstract.group(1) if abstract else "") + "\n"
            + (body.group(1) if body else xml))
+    doc = re.sub(r"</(title|sec-title)>", "\n", doc)
     doc = re.sub(r"<(title|sec-title)>", "\n\n## ", doc)
     doc = re.sub(r"</p>", "\n", doc)
     doc = re.sub(r"<[^>]+>", "", doc)
+    doc = html.unescape(doc)
     doc = re.sub(r"\n{3,}", "\n\n", doc)
     if a.out:
         with open(a.out, "w", encoding="utf-8") as f:

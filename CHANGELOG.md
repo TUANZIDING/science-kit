@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.5.0 — 2026-12-06
+
+**New: clinical reporting-guideline check**
+- Skill `sci-clinical-reporting-check` and slash command `/sci-guideline`:
+  check a manuscript against **CONSORT 2025** (randomised trials, 42 items),
+  **STROBE** (cohort / case-control / cross-sectional, 34 items) or
+  **TRIPOD+AI** (prediction models, 52 items; `--stage D|E` for development
+  or validation only), item by item.
+- `scripts/guidelinecheck.py` (stdlib only; reads .md, .txt, .docx, and .pdf
+  via pdftotext):
+  - `prepare` builds a worksheet with up to three keyword-found candidate
+    passages per item, as leads for where to read.
+  - `verify` refuses the worksheet unless every item has a status and every
+    "reported" or "partial" item quotes a sentence that really is in the
+    manuscript, so a checklist cannot be filled from guesses. With `--md` it
+    writes the filled checklist plus a "to fix before submission" list.
+- Checklist item text is reproduced verbatim from the official checklists
+  (all CC BY) in `assets/guidelines/*.json`, each with its citation.
+  The skill maps other designs (SPIRIT 2025, PRISMA 2020, STARD, CARE,
+  ARRIVE 2.0, CHEERS 2022, RECORD, STROBE-MR, TRIPOD-LLM, READUS-PV) to their
+  guideline and says they are not shipped yet.
+- `install.sh` marks every script executable.
+- `fulltext`: HTML entities (`&gt;`, `&amp;`) are decoded and section titles get their own line.
+- Tests for the checklists, aliases, quote verification, and .docx reading.
+
 ## 0.4.0 — 2026-12-06
 
 **Security**

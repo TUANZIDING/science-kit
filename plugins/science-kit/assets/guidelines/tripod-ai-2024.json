@@ -1,0 +1,705 @@
+{
+ "id": "tripod-ai-2024",
+ "name": "TRIPOD+AI",
+ "for": "Studies developing and/or evaluating (validating) clinical prediction models, regression or machine learning",
+ "citation": "Collins GS, Moons KGM, Dhiman P, et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. BMJ 2024;385:e078378. doi:10.1136/bmj-2023-078378",
+ "license": "CC BY 4.0 (item text reproduced verbatim from the published checklist, version 11-January-2024)",
+ "official_checklist": "https://www.equator-network.org/reporting-guidelines/tripod-statement/",
+ "notes": "applies: D = development only, E = evaluation only, D;E = both. Supersedes TRIPOD 2015. Abstract: TRIPOD+AI for Abstracts. Clustered data: TRIPOD-Cluster. LLM-based models: TRIPOD-LLM.",
+ "items": [
+  {
+   "id": "1",
+   "section": "Title",
+   "topic": "Title",
+   "text": "Identify the study as developing or evaluating the performance of a multivariable prediction model, the target population, and the outcome to be predicted",
+   "keywords": [
+    "prediction model",
+    "predict",
+    "risk score",
+    "nomogram",
+    "machine learning",
+    "development",
+    "validation"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "2",
+   "section": "Abstract",
+   "topic": "Abstract",
+   "text": "See TRIPOD+AI for Abstracts checklist",
+   "keywords": [
+    "abstract"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "3a",
+   "section": "Introduction",
+   "topic": "Background",
+   "text": "Explain the healthcare context (including whether diagnostic or prognostic) and rationale for developing or evaluating the prediction model, including references to existing models",
+   "keywords": [
+    "prognostic",
+    "diagnostic",
+    "existing models",
+    "previous models",
+    "rationale"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "3b",
+   "section": "Introduction",
+   "topic": "Target population and intended use",
+   "text": "Describe the target population and the intended purpose of the prediction model in the context of the care pathway, including its intended users (e.g., healthcare professionals, patients, public)",
+   "keywords": [
+    "intended",
+    "clinicians",
+    "users",
+    "care pathway",
+    "decision"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "3c",
+   "section": "Introduction",
+   "topic": "Health inequalities",
+   "text": "Describe any known health inequalities between sociodemographic groups",
+   "keywords": [
+    "inequalit",
+    "disparit",
+    "sex",
+    "ethnicity",
+    "socioeconomic"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "4",
+   "section": "Introduction",
+   "topic": "Objectives",
+   "text": "Specify the study objectives, including whether the study describes the development or validation of a prediction model (or both)",
+   "keywords": [
+    "objective",
+    "aim",
+    "develop",
+    "validate"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "5a",
+   "section": "Methods",
+   "topic": "Data sources",
+   "text": "Describe the sources of data separately for the development and evaluation datasets (e.g., randomised trial, cohort, routine care or registry data), the rationale for using these data, and representativeness of the data",
+   "keywords": [
+    "database",
+    "registry",
+    "cohort",
+    "MIMIC",
+    "electronic health record",
+    "data source"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "5b",
+   "section": "Methods",
+   "topic": "Dates",
+   "text": "Specify the dates of the collected participant data, including start and end of participant accrual; and, if applicable, end of follow-up",
+   "keywords": [
+    "between",
+    "from",
+    "to",
+    "accrual",
+    "follow-up"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "6a",
+   "section": "Methods",
+   "topic": "Setting",
+   "text": "Specify key elements of the study setting (e.g., primary care, secondary care, general population) including the number and location of centres",
+   "keywords": [
+    "centre",
+    "center",
+    "hospital",
+    "setting",
+    "primary care",
+    "tertiary"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "6b",
+   "section": "Methods",
+   "topic": "Eligibility",
+   "text": "Describe the eligibility criteria for study participants",
+   "keywords": [
+    "inclusion",
+    "exclusion",
+    "eligible"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "6c",
+   "section": "Methods",
+   "topic": "Treatments",
+   "text": "Give details of any treatments received, and how they were handled during model development or evaluation, if relevant",
+   "keywords": [
+    "treatment",
+    "therapy",
+    "received"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "7",
+   "section": "Methods",
+   "topic": "Data preparation",
+   "text": "Describe any data pre-processing and quality checking, including whether this was similar across relevant sociodemographic groups",
+   "keywords": [
+    "pre-processing",
+    "preprocessing",
+    "outlier",
+    "normalis",
+    "normaliz",
+    "quality check",
+    "cleaning"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "8a",
+   "section": "Methods",
+   "topic": "Outcome definition",
+   "text": "Clearly define the outcome that is being predicted and the time horizon, including how and when assessed, the rationale for choosing this outcome, and whether the method of outcome assessment is consistent across sociodemographic groups",
+   "keywords": [
+    "outcome was defined",
+    "primary outcome",
+    "time horizon",
+    "within",
+    "days"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "8b",
+   "section": "Methods",
+   "topic": "Outcome assessors",
+   "text": "If outcome assessment requires subjective interpretation, describe the qualifications and demographic characteristics of the outcome assessors",
+   "keywords": [
+    "assessor",
+    "adjudicat",
+    "radiologist",
+    "pathologist",
+    "annotat"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "8c",
+   "section": "Methods",
+   "topic": "Outcome blinding",
+   "text": "Report any actions to blind assessment of the outcome to be predicted",
+   "keywords": [
+    "blind",
+    "masked"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "9a",
+   "section": "Methods",
+   "topic": "Choice of predictors",
+   "text": "Describe the choice of initial predictors (e.g., literature, previous models, all available predictors) and any pre-selection of predictors before model building",
+   "keywords": [
+    "candidate predictors",
+    "variables were selected",
+    "literature",
+    "LASSO",
+    "feature selection"
+   ],
+   "applies": "D"
+  },
+  {
+   "id": "9b",
+   "section": "Methods",
+   "topic": "Predictor definitions",
+   "text": "Clearly define all predictors, including how and when they were measured (and any actions to blind assessment of predictors for the outcome and other predictors)",
+   "keywords": [
+    "predictors",
+    "features",
+    "measured at",
+    "defined as"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "9c",
+   "section": "Methods",
+   "topic": "Predictor assessors",
+   "text": "If predictor measurement requires subjective interpretation, describe the qualifications and demographic characteristics of the predictor assessors",
+   "keywords": [
+    "assessor",
+    "radiologist",
+    "rater",
+    "annotat"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "10",
+   "section": "Methods",
+   "topic": "Sample size",
+   "text": "Explain how the study size was arrived at (separately for development and evaluation), and justify that the study size was sufficient to answer the research question. Include details of any sample size calculation",
+   "keywords": [
+    "sample size",
+    "events per variable",
+    "EPV",
+    "pmsampsize",
+    "Riley"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "11",
+   "section": "Methods",
+   "topic": "Missing data",
+   "text": "Describe how missing data were handled. Provide reasons for omitting any data",
+   "keywords": [
+    "missing",
+    "imputation",
+    "imputed",
+    "complete case"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "12a",
+   "section": "Methods",
+   "topic": "Data use and partitioning",
+   "text": "Describe how the data were used (e.g., for development and evaluation of model performance) in the analysis, including whether the data were partitioned, considering any sample size requirements",
+   "keywords": [
+    "training set",
+    "test set",
+    "validation set",
+    "split",
+    "partition",
+    "70%",
+    "random split"
+   ],
+   "applies": "D"
+  },
+  {
+   "id": "12b",
+   "section": "Methods",
+   "topic": "Predictor handling",
+   "text": "Depending on the type of model, describe how predictors were handled in the analyses (functional form, rescaling, transformation, or any standardisation).",
+   "keywords": [
+    "spline",
+    "linear",
+    "transformation",
+    "standardis",
+    "standardiz",
+    "scaled",
+    "categoris"
+   ],
+   "applies": "D"
+  },
+  {
+   "id": "12c",
+   "section": "Methods",
+   "topic": "Model type and building",
+   "text": "Specify the type of model, rationale, all model-building steps, including any hyperparameter tuning, and method for internal validation",
+   "keywords": [
+    "logistic regression",
+    "random forest",
+    "XGBoost",
+    "neural network",
+    "hyperparameter",
+    "bootstrap",
+    "cross-validation"
+   ],
+   "applies": "D"
+  },
+  {
+   "id": "12d",
+   "section": "Methods",
+   "topic": "Heterogeneity across clusters",
+   "text": "Describe if and how any heterogeneity in estimates of model parameter values and model performance was handled and quantified across clusters (e.g., hospitals, countries). See TRIPOD-Cluster for additional considerations",
+   "keywords": [
+    "heterogeneity",
+    "cluster",
+    "centre",
+    "center",
+    "internal-external"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "12e",
+   "section": "Methods",
+   "topic": "Performance measures",
+   "text": "Specify all measures and plots used (and their rationale) to evaluate model performance (e.g., discrimination, calibration, clinical utility) and, if relevant, to compare multiple models",
+   "keywords": [
+    "AUC",
+    "C-statistic",
+    "calibration",
+    "decision curve",
+    "Brier",
+    "net benefit"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "12f",
+   "section": "Methods",
+   "topic": "Model updating",
+   "text": "Describe any model updating (e.g., recalibration) arising from the model evaluation, either overall or for particular sociodemographic groups or settings",
+   "keywords": [
+    "recalibrat",
+    "updating",
+    "update"
+   ],
+   "applies": "E"
+  },
+  {
+   "id": "12g",
+   "section": "Methods",
+   "topic": "Calculating predictions",
+   "text": "For model evaluation, describe how the model predictions were calculated (e.g., formula, code, object, application programming interface)",
+   "keywords": [
+    "formula",
+    "code",
+    "calculated",
+    "implementation"
+   ],
+   "applies": "E"
+  },
+  {
+   "id": "13",
+   "section": "Methods",
+   "topic": "Class imbalance",
+   "text": "If class imbalance methods were used, state why and how this was done, and any subsequent methods to recalibrate the model or the model predictions",
+   "keywords": [
+    "class imbalance",
+    "SMOTE",
+    "oversampl",
+    "undersampl",
+    "weighting"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "14",
+   "section": "Methods",
+   "topic": "Fairness",
+   "text": "Describe any approaches that were used to address model fairness and their rationale",
+   "keywords": [
+    "fairness",
+    "bias",
+    "subgroup performance",
+    "equity"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "15",
+   "section": "Methods",
+   "topic": "Model output",
+   "text": "Specify the output of the prediction model (e.g., probabilities, classification). Provide details and rationale for any classification and how the thresholds were identified",
+   "keywords": [
+    "probability",
+    "threshold",
+    "cut-off",
+    "risk group",
+    "classification"
+   ],
+   "applies": "D"
+  },
+  {
+   "id": "16",
+   "section": "Methods",
+   "topic": "Training versus evaluation",
+   "text": "Identify any differences between the development and evaluation data in healthcare setting, eligibility criteria, outcome, and predictors",
+   "keywords": [
+    "differences",
+    "external validation",
+    "development cohort",
+    "validation cohort"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "17",
+   "section": "Methods",
+   "topic": "Ethical approval",
+   "text": "Name the institutional research board or ethics committee that approved the study and describe the participant-informed consent or the ethics committee waiver of informed consent",
+   "keywords": [
+    "ethics committee",
+    "institutional review board",
+    "IRB",
+    "informed consent",
+    "waiver"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "18a",
+   "section": "Open science",
+   "topic": "Funding",
+   "text": "Give the source of funding and the role of the funders for the present study",
+   "keywords": [
+    "funding",
+    "funded",
+    "grant"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "18b",
+   "section": "Open science",
+   "topic": "Conflicts of interest",
+   "text": "Declare any conflicts of interest and financial disclosures for all authors",
+   "keywords": [
+    "conflict of interest",
+    "competing interest"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "18c",
+   "section": "Open science",
+   "topic": "Protocol",
+   "text": "Indicate where the study protocol can be accessed or state that a protocol was not prepared",
+   "keywords": [
+    "protocol"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "18d",
+   "section": "Open science",
+   "topic": "Registration",
+   "text": "Provide registration information for the study, including register name and registration number, or state that the study was not registered",
+   "keywords": [
+    "registered",
+    "registration",
+    "not registered"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "18e",
+   "section": "Open science",
+   "topic": "Data sharing",
+   "text": "Provide details of the availability of the study data",
+   "keywords": [
+    "data availability",
+    "data sharing",
+    "available from",
+    "on request"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "18f",
+   "section": "Open science",
+   "topic": "Code sharing",
+   "text": "Provide details of the availability of the analytical code",
+   "keywords": [
+    "code",
+    "GitHub",
+    "available at",
+    "repository"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "19",
+   "section": "Patient and public involvement",
+   "topic": "Patient and public involvement",
+   "text": "Provide details of any patient and public involvement during the design, conduct, reporting, interpretation, or dissemination of the study or state no involvement.",
+   "keywords": [
+    "patient and public involvement",
+    "public involvement",
+    "patients were not involved"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "20a",
+   "section": "Results",
+   "topic": "Participant flow",
+   "text": "Describe the flow of participants through the study, including the number of participants with and without the outcome and, if applicable, a summary of the follow-up time. A diagram may be helpful.",
+   "keywords": [
+    "flow",
+    "were included",
+    "figure 1",
+    "with the outcome",
+    "without"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "20b",
+   "section": "Results",
+   "topic": "Characteristics",
+   "text": "Report the characteristics overall and, where applicable, for each data source or setting, including the key dates, key predictors (including demographics), treatments received, sample size, number of outcome events, follow-up time, and amount of missing data. A table may be helpful. Report any differences across key demographic groups.",
+   "keywords": [
+    "table 1",
+    "characteristics",
+    "baseline",
+    "missing"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "20c",
+   "section": "Results",
+   "topic": "Comparison with development data",
+   "text": "For model evaluation, show a comparison with the development data of the distribution of important predictors (demographics, predictors, and outcome).",
+   "keywords": [
+    "compared with the development",
+    "distribution",
+    "validation cohort"
+   ],
+   "applies": "E"
+  },
+  {
+   "id": "21",
+   "section": "Results",
+   "topic": "Model development numbers",
+   "text": "Specify the number of participants and outcome events in each analysis (e.g., for model development, hyperparameter tuning, model evaluation)",
+   "keywords": [
+    "events",
+    "participants",
+    "training set",
+    "test set"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "22",
+   "section": "Results",
+   "topic": "Model specification",
+   "text": "Provide details of the full prediction model (e.g., formula, code, object, application programming interface) to allow predictions in new individuals and to enable third-party evaluation and implementation, including any restrictions to access or re-use (e.g., freely available, proprietary)",
+   "keywords": [
+    "formula",
+    "coefficients",
+    "intercept",
+    "nomogram",
+    "web calculator",
+    "code"
+   ],
+   "applies": "D"
+  },
+  {
+   "id": "23a",
+   "section": "Results",
+   "topic": "Model performance",
+   "text": "Report model performance estimates with confidence intervals, including for any key subgroups (e.g., sociodemographic). Consider plots to aid presentation.",
+   "keywords": [
+    "AUC",
+    "C-statistic",
+    "95% CI",
+    "calibration slope",
+    "calibration plot"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "23b",
+   "section": "Results",
+   "topic": "Heterogeneity in performance",
+   "text": "If examined, report results of any heterogeneity in model performance across clusters. See TRIPOD Cluster for additional details.",
+   "keywords": [
+    "heterogeneity",
+    "across centres",
+    "across centers",
+    "across hospitals"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "24",
+   "section": "Results",
+   "topic": "Model updating",
+   "text": "Report the results from any model updating, including the updated model and subsequent performance",
+   "keywords": [
+    "recalibrat",
+    "updated model"
+   ],
+   "applies": "E"
+  },
+  {
+   "id": "25",
+   "section": "Discussion",
+   "topic": "Interpretation",
+   "text": "Give an overall interpretation of the main results, including issues of fairness in the context of the objectives and previous studies",
+   "keywords": [
+    "our model",
+    "findings",
+    "fairness",
+    "previous studies"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "26",
+   "section": "Discussion",
+   "topic": "Limitations",
+   "text": "Discuss any limitations of the study (such as a non-representative sample, sample size, overfitting, missing data) and their effects on any biases, statistical uncertainty, and generalizability",
+   "keywords": [
+    "limitation",
+    "overfitting",
+    "generaliz",
+    "generalis"
+   ],
+   "applies": "D;E"
+  },
+  {
+   "id": "27a",
+   "section": "Discussion",
+   "topic": "Handling poor or missing input data",
+   "text": "Describe how poor quality or unavailable input data (e.g., predictor values) should be assessed and handled when implementing the prediction model",
+   "keywords": [
+    "unavailable",
+    "missing predictor",
+    "implementation",
+    "input data"
+   ],
+   "applies": "D"
+  },
+  {
+   "id": "27b",
+   "section": "Discussion",
+   "topic": "User interaction and expertise",
+   "text": "Specify whether users will be required to interact in the handling of the input data or use of the model, and what level of expertise is required of users",
+   "keywords": [
+    "users",
+    "expertise",
+    "interact",
+    "clinicians"
+   ],
+   "applies": "D"
+  },
+  {
+   "id": "27c",
+   "section": "Discussion",
+   "topic": "Next steps",
+   "text": "Discuss any next steps for future research, with a specific view to applicability and generalizability of the model",
+   "keywords": [
+    "future research",
+    "external validation",
+    "prospective",
+    "impact study"
+   ],
+   "applies": "D;E"
+  }
+ ]
+}
