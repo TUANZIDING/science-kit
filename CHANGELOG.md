@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.0 — 2026-12-06
+
+- Reporting check adds **PRISMA 2020** (systematic reviews, 42 items) and
+  **READUS-PV** (disproportionality analyses of FAERS, VigiBase, JADER or
+  EudraVigilance reports, 32 recommendations).
+- READUS-PV item text is CC BY-NC 4.0 (non-commercial only) and is marked as
+  such in its file and in `assets/guidelines/README.md`; it is not covered by
+  the repository's MIT license.
+- Tested end to end on a real FAERS manuscript (.docx): 26 of 32 READUS-PV
+  recommendations fully reported, 5 partly, 1 missing, all quotes verified.
+
 ## 0.5.0 — 2026-12-06
 
 **New: clinical reporting-guideline check**

@@ -1,5 +1,5 @@
 ---
-description: Check a manuscript against CONSORT 2025, STROBE or TRIPOD+AI, item by item
+description: Check a manuscript against CONSORT 2025, STROBE, TRIPOD+AI, PRISMA 2020 or READUS-PV, item by item
 ---
 
 Check this manuscript against its reporting guideline: $ARGUMENTS

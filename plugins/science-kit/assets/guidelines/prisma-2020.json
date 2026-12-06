@@ -1,0 +1,496 @@
+{
+ "id": "prisma-2020",
+ "name": "PRISMA 2020",
+ "for": "Systematic reviews, with or without meta-analysis",
+ "citation": "Page MJ, McKenzie JE, Bossuyt PM, et al. The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. BMJ 2021;372:n71. doi:10.1136/bmj.n71",
+ "license": "CC BY 4.0 (item text reproduced verbatim from Table 1 of the statement)",
+ "official_checklist": "https://www.prisma-statement.org/prisma-2020-checklist",
+ "notes": "Abstract: PRISMA 2020 for Abstracts. Extensions: PRISMA-S (search), PRISMA-NMA, PRISMA-ScR (scoping reviews), PRISMA-P (protocols).",
+ "items": [
+  {
+   "id": "1",
+   "section": "Title",
+   "topic": "Title",
+   "text": "Identify the report as a systematic review.",
+   "keywords": [
+    "systematic review",
+    "meta-analysis"
+   ]
+  },
+  {
+   "id": "2",
+   "section": "Abstract",
+   "topic": "Abstract",
+   "text": "See the PRISMA 2020 for Abstracts checklist (table 2).",
+   "keywords": [
+    "abstract"
+   ]
+  },
+  {
+   "id": "3",
+   "section": "Introduction",
+   "topic": "Rationale",
+   "text": "Describe the rationale for the review in the context of existing knowledge.",
+   "keywords": [
+    "rationale",
+    "existing",
+    "previous reviews",
+    "however"
+   ]
+  },
+  {
+   "id": "4",
+   "section": "Introduction",
+   "topic": "Objectives",
+   "text": "Provide an explicit statement of the objective(s) or question(s) the review addresses.",
+   "keywords": [
+    "objective",
+    "aim",
+    "question",
+    "PICO"
+   ]
+  },
+  {
+   "id": "5",
+   "section": "Methods",
+   "topic": "Eligibility criteria",
+   "text": "Specify the inclusion and exclusion criteria for the review and how studies were grouped for the syntheses.",
+   "keywords": [
+    "inclusion criteria",
+    "exclusion criteria",
+    "eligible",
+    "PICO"
+   ]
+  },
+  {
+   "id": "6",
+   "section": "Methods",
+   "topic": "Information sources",
+   "text": "Specify all databases, registers, websites, organisations, reference lists and other sources searched or consulted to identify studies. Specify the date when each source was last searched or consulted.",
+   "keywords": [
+    "PubMed",
+    "MEDLINE",
+    "Embase",
+    "Web of Science",
+    "Cochrane",
+    "searched",
+    "last searched"
+   ]
+  },
+  {
+   "id": "7",
+   "section": "Methods",
+   "topic": "Search strategy",
+   "text": "Present the full search strategies for all databases, registers and websites, including any filters and limits used.",
+   "keywords": [
+    "search strategy",
+    "search terms",
+    "MeSH",
+    "Appendix",
+    "filters"
+   ]
+  },
+  {
+   "id": "8",
+   "section": "Methods",
+   "topic": "Selection process",
+   "text": "Specify the methods used to decide whether a study met the inclusion criteria of the review, including how many reviewers screened each record and each report retrieved, whether they worked independently, and if applicable, details of automation tools used in the process.",
+   "keywords": [
+    "screened",
+    "two reviewers",
+    "independently",
+    "titles and abstracts",
+    "full text"
+   ]
+  },
+  {
+   "id": "9",
+   "section": "Methods",
+   "topic": "Data collection process",
+   "text": "Specify the methods used to collect data from reports, including how many reviewers collected data from each report, whether they worked independently, any processes for obtaining or confirming data from study investigators, and if applicable, details of automation tools used in the process.",
+   "keywords": [
+    "extracted",
+    "data extraction",
+    "independently",
+    "two reviewers",
+    "contacted authors"
+   ]
+  },
+  {
+   "id": "10a",
+   "section": "Methods",
+   "topic": "Data items",
+   "text": "List and define all outcomes for which data were sought. Specify whether all results that were compatible with each outcome domain in each study were sought (e.g. for all measures, time points, analyses), and if not, the methods used to decide which results to collect.",
+   "keywords": [
+    "outcome",
+    "time point",
+    "data were sought"
+   ]
+  },
+  {
+   "id": "10b",
+   "section": "Methods",
+   "topic": "Data items",
+   "text": "List and define all other variables for which data were sought (e.g. participant and intervention characteristics, funding sources). Describe any assumptions made about any missing or unclear information.",
+   "keywords": [
+    "variables",
+    "characteristics",
+    "extracted",
+    "missing information"
+   ]
+  },
+  {
+   "id": "11",
+   "section": "Methods",
+   "topic": "Study risk of bias assessment",
+   "text": "Specify the methods used to assess risk of bias in the included studies, including details of the tool(s) used, how many reviewers assessed each study and whether they worked independently, and if applicable, details of automation tools used in the process.",
+   "keywords": [
+    "risk of bias",
+    "RoB 2",
+    "ROBINS",
+    "Newcastle-Ottawa",
+    "QUADAS"
+   ]
+  },
+  {
+   "id": "12",
+   "section": "Methods",
+   "topic": "Effect measures",
+   "text": "Specify for each outcome the effect measure(s) (e.g. risk ratio, mean difference) used in the synthesis or presentation of results.",
+   "keywords": [
+    "risk ratio",
+    "odds ratio",
+    "mean difference",
+    "hazard ratio",
+    "effect measure"
+   ]
+  },
+  {
+   "id": "13a",
+   "section": "Methods",
+   "topic": "Synthesis methods",
+   "text": "Describe the processes used to decide which studies were eligible for each synthesis (e.g. tabulating the study intervention characteristics and comparing against the planned groups for each synthesis (item #5)).",
+   "keywords": [
+    "eligible for each synthesis",
+    "grouped",
+    "synthesis"
+   ]
+  },
+  {
+   "id": "13b",
+   "section": "Methods",
+   "topic": "Synthesis methods",
+   "text": "Describe any methods required to prepare the data for presentation or synthesis, such as handling of missing summary statistics, or data conversions.",
+   "keywords": [
+    "missing summary statistics",
+    "converted",
+    "estimated from",
+    "median"
+   ]
+  },
+  {
+   "id": "13c",
+   "section": "Methods",
+   "topic": "Synthesis methods",
+   "text": "Describe any methods used to tabulate or visually display results of individual studies and syntheses.",
+   "keywords": [
+    "forest plot",
+    "table",
+    "displayed"
+   ]
+  },
+  {
+   "id": "13d",
+   "section": "Methods",
+   "topic": "Synthesis methods",
+   "text": "Describe any methods used to synthesise results and provide a rationale for the choice(s). If meta-analysis was performed, describe the model(s), method(s) to identify the presence and extent of statistical heterogeneity, and software package(s) used.",
+   "keywords": [
+    "random-effects",
+    "fixed-effect",
+    "heterogeneity",
+    "I2",
+    "I²",
+    "software",
+    "meta-analysis"
+   ]
+  },
+  {
+   "id": "13e",
+   "section": "Methods",
+   "topic": "Synthesis methods",
+   "text": "Describe any methods used to explore possible causes of heterogeneity among study results (e.g. subgroup analysis, meta-regression).",
+   "keywords": [
+    "subgroup analysis",
+    "meta-regression",
+    "heterogeneity"
+   ]
+  },
+  {
+   "id": "13f",
+   "section": "Methods",
+   "topic": "Synthesis methods",
+   "text": "Describe any sensitivity analyses conducted to assess robustness of the synthesised results.",
+   "keywords": [
+    "sensitivity analysis",
+    "leave-one-out",
+    "robust"
+   ]
+  },
+  {
+   "id": "14",
+   "section": "Methods",
+   "topic": "Reporting bias assessment",
+   "text": "Describe any methods used to assess risk of bias due to missing results in a synthesis (arising from reporting biases).",
+   "keywords": [
+    "publication bias",
+    "funnel plot",
+    "Egger",
+    "reporting bias"
+   ]
+  },
+  {
+   "id": "15",
+   "section": "Methods",
+   "topic": "Certainty assessment",
+   "text": "Describe any methods used to assess certainty (or confidence) in the body of evidence for an outcome.",
+   "keywords": [
+    "GRADE",
+    "certainty",
+    "confidence in the evidence"
+   ]
+  },
+  {
+   "id": "16a",
+   "section": "Results",
+   "topic": "Study selection",
+   "text": "Describe the results of the search and selection process, from the number of records identified in the search to the number of studies included in the review, ideally using a flow diagram (see fig 1).",
+   "keywords": [
+    "records identified",
+    "flow diagram",
+    "PRISMA flow",
+    "included",
+    "duplicates"
+   ]
+  },
+  {
+   "id": "16b",
+   "section": "Results",
+   "topic": "Study selection",
+   "text": "Cite studies that might appear to meet the inclusion criteria, but which were excluded, and explain why they were excluded.",
+   "keywords": [
+    "excluded",
+    "reasons for exclusion"
+   ]
+  },
+  {
+   "id": "17",
+   "section": "Results",
+   "topic": "Study characteristics",
+   "text": "Cite each included study and present its characteristics.",
+   "keywords": [
+    "characteristics of included studies",
+    "table"
+   ]
+  },
+  {
+   "id": "18",
+   "section": "Results",
+   "topic": "Risk of bias in studies",
+   "text": "Present assessments of risk of bias for each included study.",
+   "keywords": [
+    "risk of bias",
+    "low risk",
+    "high risk"
+   ]
+  },
+  {
+   "id": "19",
+   "section": "Results",
+   "topic": "Results of individual studies",
+   "text": "For all outcomes, present, for each study: (a) summary statistics for each group (where appropriate) and (b) an effect estimate and its precision (e.g. confidence/credible interval), ideally using structured tables or plots.",
+   "keywords": [
+    "forest plot",
+    "each study",
+    "effect estimate",
+    "confidence interval"
+   ]
+  },
+  {
+   "id": "20a",
+   "section": "Results",
+   "topic": "Results of syntheses",
+   "text": "For each synthesis, briefly summarise the characteristics and risk of bias among contributing studies.",
+   "keywords": [
+    "contributing studies",
+    "risk of bias"
+   ]
+  },
+  {
+   "id": "20b",
+   "section": "Results",
+   "topic": "Results of syntheses",
+   "text": "Present results of all statistical syntheses conducted. If meta-analysis was done, present for each the summary estimate and its precision (e.g. confidence/credible interval) and measures of statistical heterogeneity. If comparing groups, describe the direction of the effect.",
+   "keywords": [
+    "pooled",
+    "summary estimate",
+    "95% CI",
+    "I2",
+    "I²",
+    "heterogeneity"
+   ]
+  },
+  {
+   "id": "20c",
+   "section": "Results",
+   "topic": "Results of syntheses",
+   "text": "Present results of all investigations of possible causes of heterogeneity among study results.",
+   "keywords": [
+    "subgroup",
+    "meta-regression"
+   ]
+  },
+  {
+   "id": "20d",
+   "section": "Results",
+   "topic": "Results of syntheses",
+   "text": "Present results of all sensitivity analyses conducted to assess the robustness of the synthesised results.",
+   "keywords": [
+    "sensitivity analysis",
+    "robust"
+   ]
+  },
+  {
+   "id": "21",
+   "section": "Results",
+   "topic": "Reporting biases",
+   "text": "Present assessments of risk of bias due to missing results (arising from reporting biases) for each synthesis assessed.",
+   "keywords": [
+    "funnel plot",
+    "publication bias",
+    "Egger"
+   ]
+  },
+  {
+   "id": "22",
+   "section": "Results",
+   "topic": "Certainty of evidence",
+   "text": "Present assessments of certainty (or confidence) in the body of evidence for each outcome assessed.",
+   "keywords": [
+    "GRADE",
+    "certainty",
+    "low certainty",
+    "moderate certainty"
+   ]
+  },
+  {
+   "id": "23a",
+   "section": "Discussion",
+   "topic": "Discussion",
+   "text": "Provide a general interpretation of the results in the context of other evidence.",
+   "keywords": [
+    "consistent with",
+    "interpretation",
+    "findings"
+   ]
+  },
+  {
+   "id": "23b",
+   "section": "Discussion",
+   "topic": "Discussion",
+   "text": "Discuss any limitations of the evidence included in the review.",
+   "keywords": [
+    "limitation",
+    "evidence"
+   ]
+  },
+  {
+   "id": "23c",
+   "section": "Discussion",
+   "topic": "Discussion",
+   "text": "Discuss any limitations of the review processes used.",
+   "keywords": [
+    "limitation",
+    "review process",
+    "language",
+    "search"
+   ]
+  },
+  {
+   "id": "23d",
+   "section": "Discussion",
+   "topic": "Discussion",
+   "text": "Discuss implications of the results for practice, policy, and future research.",
+   "keywords": [
+    "implications",
+    "practice",
+    "future research"
+   ]
+  },
+  {
+   "id": "24a",
+   "section": "Other information",
+   "topic": "Registration and protocol",
+   "text": "Provide registration information for the review, including register name and registration number, or state that the review was not registered.",
+   "keywords": [
+    "PROSPERO",
+    "registered",
+    "registration",
+    "CRD"
+   ]
+  },
+  {
+   "id": "24b",
+   "section": "Other information",
+   "topic": "Registration and protocol",
+   "text": "Indicate where the review protocol can be accessed, or state that a protocol was not prepared.",
+   "keywords": [
+    "protocol"
+   ]
+  },
+  {
+   "id": "24c",
+   "section": "Other information",
+   "topic": "Registration and protocol",
+   "text": "Describe and explain any amendments to information provided at registration or in the protocol.",
+   "keywords": [
+    "amendment",
+    "deviation",
+    "changes from the protocol"
+   ]
+  },
+  {
+   "id": "25",
+   "section": "Other information",
+   "topic": "Support",
+   "text": "Describe sources of financial or non-financial support for the review, and the role of the funders or sponsors in the review.",
+   "keywords": [
+    "funding",
+    "support",
+    "funder"
+   ]
+  },
+  {
+   "id": "26",
+   "section": "Other information",
+   "topic": "Competing interests",
+   "text": "Declare any competing interests of review authors.",
+   "keywords": [
+    "competing interest",
+    "conflict of interest"
+   ]
+  },
+  {
+   "id": "27",
+   "section": "Other information",
+   "topic": "Availability of data, code, and other materials",
+   "text": "Report which of the following are publicly available and where they can be found: template data collection forms; data extracted from included studies; data used for all analyses; analytic code; any other materials used in the review.",
+   "keywords": [
+    "available",
+    "data",
+    "code",
+    "supplementary",
+    "repository"
+   ]
+  }
+ ]
+}

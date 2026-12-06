@@ -23,7 +23,8 @@ This was a single-centre, parallel-group randomised trial with a 1:1 allocation 
 The trial was registered at ChiCTR (ChiCTR2400012345) on 3 March 2024.
 """
 
-EXPECTED_COUNTS = {"consort-2025": 42, "strobe-2007": 34, "tripod-ai-2024": 52}
+EXPECTED_COUNTS = {"consort-2025": 42, "strobe-2007": 34, "tripod-ai-2024": 52,
+                   "prisma-2020": 42, "readus-pv-2024": 32}
 
 
 def run(argv):
@@ -57,6 +58,13 @@ class Checklists(unittest.TestCase):
     def test_alias(self):
         self.assertEqual(gc._load_guideline("consort")["id"], "consort-2025")
         self.assertEqual(gc._load_guideline("TRIPOD+AI")["id"], "tripod-ai-2024")
+        self.assertEqual(gc._load_guideline("readus")["id"], "readus-pv-2024")
+
+    def test_noncommercial_license_is_flagged(self):
+        g = gc._load_guideline("readus-pv-2024")
+        self.assertIn("CC BY-NC", g["license"])
+        notice = open(os.path.join(PLUGIN, "assets", "guidelines", "README.md"), encoding="utf-8").read()
+        self.assertIn("CC BY-NC", notice)
 
 
 class Workflow(unittest.TestCase):

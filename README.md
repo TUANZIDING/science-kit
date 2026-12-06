@@ -14,7 +14,7 @@
 |---|---|
 | 综述草稿里的一条引用能否支持原句？ | 用 [citation-check](plugins/science-kit/skills/sci-core-citation-check/SKILL.md) 匹配 DOI、PMID 或整条引文，自动比对第一作者和年份，标出撤稿、关注声明和勘误，再回到原文核对论断。 |
 | TGFBR2 与肌肉纤维化有哪些公开数据？ | 用 [gene-protein-lookup](plugins/science-kit/skills/sci-bio-gene-protein-lookup/SKILL.md) 定位基因，再通过 [omics-datasets](plugins/science-kit/skills/sci-bio-omics-datasets/SKILL.md) 找 GEO、PRIDE 等数据记录。 |
-| 稿子投稿前要填 CONSORT / STROBE / TRIPOD+AI 清单？ | 用 [reporting-check](plugins/science-kit/skills/sci-clinical-reporting-check/SKILL.md) 逐条核对，每条“已报告”都必须引用稿件原句，未报告的给出补写位置。 |
+| 稿子投稿前要填 CONSORT / STROBE / TRIPOD+AI / PRISMA / READUS-PV 清单？ | 用 [reporting-check](plugins/science-kit/skills/sci-clinical-reporting-check/SKILL.md) 逐条核对，每条“已报告”都必须引用稿件原句，未报告的给出补写位置。 |
 | 准备把结果交给合作者复算？ | 用 [report](plugins/science-kit/skills/sci-core-report/SKILL.md) 核对数字来源，再用 [export](plugins/science-kit/skills/sci-core-export/SKILL.md) 整理脚本、依赖和文件哈希。 |
 
 <a id="examples"></a>

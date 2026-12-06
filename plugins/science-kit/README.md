@@ -83,7 +83,7 @@ python3 ~/.science-kit/scripts/scitools.py doctor     # 或插件目录下的 sc
 | `sci-clinical-trials` | ClinicalTrials.gov 检索、终点对标、研究者与中心、入排标准 |
 | `sci-paper-reader` | 单篇论文精读：设计、逐图解读、方法学批评 |
 | `sci-topic-selection` | 3–5 个候选选题 + 创新性/意义/可行性评分 + 实验设计大纲 |
-| `sci-clinical-reporting-check` | 按 CONSORT 2025 / STROBE / TRIPOD+AI 逐条自查稿件，每条“已报告”都要引用稿件原句，输出清单和修改清单 |
+| `sci-clinical-reporting-check` | 按 CONSORT 2025 / STROBE / TRIPOD+AI / PRISMA 2020 / READUS-PV 逐条自查稿件，每条“已报告”都要引用稿件原句，输出清单和修改清单 |
 
 斜杠命令：`/sci-review`、`/sci-check`、`/sci-doctor`、`/sci-topic`、`/sci-guideline`。子代理：`reader`（供 `sci-core-read-many` 分片使用）。
 

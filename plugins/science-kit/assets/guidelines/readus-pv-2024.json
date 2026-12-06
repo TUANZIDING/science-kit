@@ -1,0 +1,424 @@
+{
+ "id": "readus-pv-2024",
+ "name": "READUS-PV",
+ "for": "Disproportionality analyses of individual case safety reports (FAERS, VigiBase, JADER, EudraVigilance)",
+ "citation": "Fusaroli M, Salvo F, Begaud B, et al. The REporting of A Disproportionality Analysis for DrUg Safety Signal Detection Using Individual Case Safety Reports in PharmacoVigilance (READUS-PV): Development and Statement. Drug Saf 2024;47:575-584. doi:10.1007/s40264-024-01421-9",
+ "license": "CC BY-NC 4.0 (item text reproduced verbatim from the official READUS-PV checklist; non-commercial use only, not covered by this repository's MIT license)",
+ "official_checklist": "https://readus-statement.org/readus-statement/",
+ "notes": "Abstract: READUS-PV checklist for abstracts (4 items, 12 recommendations). Read with the Explanation and Elaboration paper, Drug Saf 2024;47:585-599. Item 13 requires stating that disproportionality analysis alone cannot prove causation or measure incidence.",
+ "items": [
+  {
+   "id": "1a",
+   "section": "Title",
+   "topic": "Title",
+   "text": "If disproportionality analyses are a prominent component of the published study, the study should be identified as a “disproportionality analysis”. The type of data and name of the database(s) should be specified.",
+   "keywords": [
+    "disproportionality",
+    "FAERS",
+    "VigiBase",
+    "JADER",
+    "EudraVigilance",
+    "pharmacovigilance"
+   ]
+  },
+  {
+   "id": "1b",
+   "section": "Title",
+   "topic": "Title",
+   "text": "Report the name of adverse event(s) and/or drug(s) under study, when applicable.",
+   "keywords": [
+    "adverse event",
+    "associated with",
+    "reports of"
+   ]
+  },
+  {
+   "id": "2a",
+   "section": "Introduction",
+   "topic": "Background",
+   "text": "Describe the drug(s) and its utilization, the nature of the adverse event(s) under study and its frequency, and the existing knowledge on the drug-event combination.",
+   "keywords": [
+    "utilization",
+    "incidence",
+    "known",
+    "label"
+   ]
+  },
+  {
+   "id": "2b",
+   "section": "Introduction",
+   "topic": "Background",
+   "text": "Specify the rationale for performing the analysis, e.g., as part of routine pharmacovigilance, to investigate an overall safety profile, or to assess a pre-specified hypothesis.",
+   "keywords": [
+    "rationale",
+    "signal",
+    "hypothesis",
+    "safety profile"
+   ]
+  },
+  {
+   "id": "2c",
+   "section": "Introduction",
+   "topic": "Background",
+   "text": "Explain why ICSR databases and disproportionality analysis are suitable to fill the knowledge gap.",
+   "keywords": [
+    "spontaneous reporting",
+    "ICSR",
+    "disproportionality analysis",
+    "rare"
+   ]
+  },
+  {
+   "id": "3",
+   "section": "Introduction",
+   "topic": "Objectives",
+   "text": "State specific objectives, identifying the adverse event(s), the drug(s), and the reference group, including any pre-specified hypothesis, if applicable.",
+   "keywords": [
+    "objective",
+    "aim",
+    "reference group",
+    "hypothesis"
+   ]
+  },
+  {
+   "id": "4a",
+   "section": "Methods",
+   "topic": "Study design",
+   "text": "Identify the study (i.e., “disproportionality analysis”) and the type of data used (e.g., “individual case safety reports”).",
+   "keywords": [
+    "disproportionality analysis",
+    "individual case safety reports",
+    "ICSR",
+    "case/non-case"
+   ]
+  },
+  {
+   "id": "4b",
+   "section": "Methods",
+   "topic": "Study design",
+   "text": "Provide an outline of the entire study design, including primary and sensitivity analyses performed, and other designs such as case-by-case analysis or literature review.",
+   "keywords": [
+    "sensitivity analysis",
+    "case-by-case",
+    "study design",
+    "literature"
+   ]
+  },
+  {
+   "id": "5a",
+   "section": "Methods",
+   "topic": "Data description, access, and pre-processing",
+   "text": "Specify the name of the database(s), the database(s) custodian, and the coverage. Specify the type/number of drugs included within the database and the thesaurus, taxonomies, or ontologies used for coding drugs and events.",
+   "keywords": [
+    "FAERS",
+    "VigiBase",
+    "JADER",
+    "EudraVigilance",
+    "MedDRA",
+    "custodian",
+    "WHO Drug",
+    "coverage"
+   ]
+  },
+  {
+   "id": "5b",
+   "section": "Methods",
+   "topic": "Data description, access, and pre-processing",
+   "text": "Specify the extraction dates and describe and justify all choices used for data pre-processing, including any data transformation or exclusion, if appropriate.",
+   "keywords": [
+    "extracted",
+    "quarter",
+    "deduplicat",
+    "duplicate",
+    "data cleaning",
+    "downloaded"
+   ]
+  },
+  {
+   "id": "6a",
+   "section": "Methods",
+   "topic": "Variables definition",
+   "text": "Describe the study population, including any restriction.",
+   "keywords": [
+    "population",
+    "restricted",
+    "included reports",
+    "excluded"
+   ]
+  },
+  {
+   "id": "6b",
+   "section": "Methods",
+   "topic": "Variables definition",
+   "text": "Describe the nature and the meaning of key variables assessed in the work.",
+   "keywords": [
+    "primary suspect",
+    "role",
+    "variables",
+    "seriousness",
+    "outcome"
+   ]
+  },
+  {
+   "id": "6c",
+   "section": "Methods",
+   "topic": "Variables definition",
+   "text": "Specify and justify any grouping of drugs or events. For drugs, specify and justify whether active ingredients/trade names/salts were considered and/or the selected role.",
+   "keywords": [
+    "preferred term",
+    "PT",
+    "SMQ",
+    "MedDRA",
+    "active ingredient",
+    "trade name",
+    "primary suspect",
+    "grouped"
+   ]
+  },
+  {
+   "id": "6d",
+   "section": "Methods",
+   "topic": "Variables definition",
+   "text": "Describe any additional data source used, the type of data, and how they interact with ICSRs.",
+   "keywords": [
+    "additional data",
+    "literature",
+    "label",
+    "drug utilization"
+   ]
+  },
+  {
+   "id": "7a",
+   "section": "Methods",
+   "topic": "Statistical methods",
+   "text": "Present any descriptive analysis performed, specifying variables investigated, statistical tests, and significance thresholds.",
+   "keywords": [
+    "descriptive",
+    "median",
+    "chi-square",
+    "Mann-Whitney",
+    "time to onset"
+   ]
+  },
+  {
+   "id": "7b",
+   "section": "Methods",
+   "topic": "Statistical methods",
+   "text": "Describe the measure(s) selected for the disproportionality analysis including any threshold used to identify signals of disproportionate reporting. Explain the reason for this choice if applicable.",
+   "keywords": [
+    "ROR",
+    "PRR",
+    "IC",
+    "IC025",
+    "EBGM",
+    "BCPNN",
+    "threshold",
+    "lower limit",
+    "95% CI"
+   ]
+  },
+  {
+   "id": "7c",
+   "section": "Methods",
+   "topic": "Statistical methods",
+   "text": "Clearly describe any sensitivity analysis and any tool to control confounding, including any restriction, subgroup, stratification, adjustment, or interaction.",
+   "keywords": [
+    "sensitivity analysis",
+    "masking",
+    "competition bias",
+    "notoriety",
+    "stratif",
+    "subgroup",
+    "restricted",
+    "adjusted"
+   ]
+  },
+  {
+   "id": "7d",
+   "section": "Methods",
+   "topic": "Statistical methods",
+   "text": "Specify the variables and methods used for the case-by-case analysis, including any algorithm or criteria used to assess causality, if performed.",
+   "keywords": [
+    "case-by-case",
+    "causality",
+    "WHO-UMC",
+    "Naranjo",
+    "narrative"
+   ]
+  },
+  {
+   "id": "7e",
+   "section": "Methods",
+   "topic": "Statistical methods",
+   "text": "Specify any statistical methods used for other data sources.",
+   "keywords": [
+    "statistical",
+    "other data sources"
+   ]
+  },
+  {
+   "id": "8a",
+   "section": "Results",
+   "topic": "Participants",
+   "text": "Specify the number of individual case safety reports included at each stage, including reasons for exclusion.",
+   "keywords": [
+    "reports were included",
+    "excluded",
+    "flow",
+    "duplicates removed",
+    "cases"
+   ]
+  },
+  {
+   "id": "8b",
+   "section": "Results",
+   "topic": "Participants",
+   "text": "Provide key demographic and clinical characteristics of cases, if possible comparing cases with any appropriate reference group.",
+   "keywords": [
+    "age",
+    "sex",
+    "characteristics",
+    "reporter",
+    "country",
+    "serious"
+   ]
+  },
+  {
+   "id": "9",
+   "section": "Results",
+   "topic": "Disproportionality analysis",
+   "text": "Present all results including confidence intervals. Present also results of sensitivity analyses, if performed.",
+   "keywords": [
+    "ROR",
+    "PRR",
+    "95% CI",
+    "IC025",
+    "signal"
+   ]
+  },
+  {
+   "id": "10",
+   "section": "Results",
+   "topic": "Case-by-case analysis",
+   "text": "Present the case-by-case analysis of key variables. Present the causality assessment, if applicable.",
+   "keywords": [
+    "case-by-case",
+    "causality",
+    "time to onset",
+    "dechallenge",
+    "rechallenge"
+   ]
+  },
+  {
+   "id": "11",
+   "section": "Discussion",
+   "topic": "Key results",
+   "text": "Discuss key results with reference to study objectives and contextualize them within the current literature and other consulted sources. Clearly discriminate between expected reactions and emerging safety signals.",
+   "keywords": [
+    "expected",
+    "known",
+    "label",
+    "emerging",
+    "signal",
+    "consistent with"
+   ]
+  },
+  {
+   "id": "12a",
+   "section": "Discussion",
+   "topic": "External validity",
+   "text": "Discuss the external validity of the results to the general population.",
+   "keywords": [
+    "external validity",
+    "general population",
+    "generalis",
+    "generaliz"
+   ]
+  },
+  {
+   "id": "12b",
+   "section": "Discussion",
+   "topic": "External validity",
+   "text": "Discuss the potential relevance of results in clinical practice",
+   "keywords": [
+    "clinical practice",
+    "clinicians",
+    "monitor"
+   ]
+  },
+  {
+   "id": "12c",
+   "section": "Discussion",
+   "topic": "External validity",
+   "text": "Propose further study designs if applicable",
+   "keywords": [
+    "further studies",
+    "cohort",
+    "pharmacoepidemiolog",
+    "confirm"
+   ]
+  },
+  {
+   "id": "13",
+   "section": "Discussion",
+   "topic": "Limitations",
+   "text": "Present general limitations, making clear that disproportionality analysis alone cannot prove causation or measure incidence, and specific limitations, including confounding and reporting bias and efforts to mitigate them.",
+   "keywords": [
+    "cannot prove causation",
+    "causality",
+    "incidence",
+    "underreporting",
+    "reporting bias",
+    "notoriety",
+    "confounding",
+    "limitation"
+   ]
+  },
+  {
+   "id": "14a",
+   "section": "Declarations",
+   "topic": "Declarations",
+   "text": "Provide the source of funding/sponsorship and the role of the funders/sponsors for the present study and for any original study on which the present article is based.",
+   "keywords": [
+    "funding",
+    "sponsor"
+   ]
+  },
+  {
+   "id": "14b",
+   "section": "Declarations",
+   "topic": "Declarations",
+   "text": "Clearly identify potential commercial and intellectual conflicts of interest (e.g., link to any drug/event investigated, whether financial, legal action, or software used).",
+   "keywords": [
+    "conflict of interest",
+    "competing interest"
+   ]
+  },
+  {
+   "id": "14c",
+   "section": "Declarations",
+   "topic": "Declarations",
+   "text": "Declare any institutional approval needed or granted in the investigation.",
+   "keywords": [
+    "ethics",
+    "approval",
+    "exempt",
+    "institutional"
+   ]
+  },
+  {
+   "id": "14d",
+   "section": "Declarations",
+   "topic": "Declarations",
+   "text": "Include a statement on data availability, code availability (including the version of the statistical software used), and protocol registration.",
+   "keywords": [
+    "data availability",
+    "code",
+    "software",
+    "version",
+    "registration",
+    "protocol"
+   ]
+  }
+ ]
+}

@@ -13,7 +13,7 @@
 | Research question | Where to start |
 |---|---|
 | Does a citation support the sentence in my review? | Use [citation-check](../plugins/science-kit/skills/sci-core-citation-check/SKILL.md) to match a DOI, PMID or the whole citation, compare first author and year automatically, and flag retractions, expressions of concern and corrections. Read the source to assess the claim. |
-| Need the CONSORT / STROBE / TRIPOD+AI checklist before submission? | Use [reporting-check](../plugins/science-kit/skills/sci-clinical-reporting-check/SKILL.md) to go item by item. Every "reported" item must quote the manuscript; gaps come with where to add them. |
+| Need the CONSORT / STROBE / TRIPOD+AI / PRISMA / READUS-PV checklist before submission? | Use [reporting-check](../plugins/science-kit/skills/sci-clinical-reporting-check/SKILL.md) to go item by item. Every "reported" item must quote the manuscript; gaps come with where to add them. |
 | Which public datasets cover TGFBR2 and muscle fibrosis? | Resolve the gene with [gene-protein-lookup](../plugins/science-kit/skills/sci-bio-gene-protein-lookup/SKILL.md), then use [omics-datasets](../plugins/science-kit/skills/sci-bio-omics-datasets/SKILL.md) to find records in GEO, PRIDE and related archives. |
 | Can a collaborator reproduce a figure? | Trace its numbers with [report](../plugins/science-kit/skills/sci-core-report/SKILL.md) and bundle the scripts, dependencies and hashes with [export](../plugins/science-kit/skills/sci-core-export/SKILL.md). |
 

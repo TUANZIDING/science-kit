@@ -5,7 +5,8 @@
     python3 guidelinecheck.py prepare <guideline> <manuscript> [--stage D|E] [--out worksheet.json]
     python3 guidelinecheck.py verify  <worksheet.json> <manuscript> [--md report.md]
 
-Guidelines shipped: consort-2025, strobe-2007, tripod-ai-2024 (assets/guidelines/).
+Guidelines shipped: consort-2025, strobe-2007, tripod-ai-2024, prisma-2020,
+readus-pv-2024 (assets/guidelines/).
 Manuscripts: .md, .txt, .docx (read with the standard library), .pdf (needs pdftotext).
 
 prepare  writes a worksheet: every checklist item with up to three candidate
@@ -33,7 +34,7 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 GDIR = os.path.join(os.path.dirname(HERE), "assets", "guidelines")
 STATUSES = ("reported", "partial", "missing", "not_applicable")
-__version__ = "0.5.0"
+__version__ = "0.6.0"
 
 
 def _guidelines():

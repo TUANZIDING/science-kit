@@ -1,6 +1,6 @@
 ---
 name: sci-clinical-reporting-check
-description: Check a clinical manuscript against its reporting guideline item by item (CONSORT 2025 for randomised trials, STROBE for cohort/case-control/cross-sectional studies, TRIPOD+AI for prediction models), with every "reported" item backed by an exact quote from the manuscript, and produce the filled checklist and a fix list before submission. Use when asked to "check against CONSORT/STROBE/TRIPOD", "fill in the reporting checklist", "is this manuscript ready to submit", or when a journal asks for a checklist. 报告规范自查、填写 CONSORT/STROBE/TRIPOD 清单、投稿前检查。
+description: Check a clinical manuscript against its reporting guideline item by item (CONSORT 2025 for randomised trials, STROBE for cohort/case-control/cross-sectional studies, TRIPOD+AI for prediction models, PRISMA 2020 for systematic reviews, READUS-PV for FAERS/VigiBase/JADER disproportionality analyses), with every "reported" item backed by an exact quote from the manuscript, and produce the filled checklist and a fix list before submission. Use when asked to "check against CONSORT/STROBE/TRIPOD/PRISMA/READUS-PV", "fill in the reporting checklist", "is this manuscript ready to submit", or when a journal asks for a checklist. 报告规范自查、填写 CONSORT/STROBE/TRIPOD/PRISMA/READUS-PV 清单、投稿前检查。
 ---
 
 # Reporting-guideline check
@@ -19,7 +19,7 @@ two directories above this SKILL.md). Standard library only; reads `.md`,
 | Cohort, case-control, cross-sectional | STROBE | `strobe-2007` |
 | Prediction model, regression or machine learning (development, validation, or both) | TRIPOD+AI (supersedes TRIPOD 2015) | `tripod-ai-2024` (`--stage D` development only, `--stage E` validation only) |
 | Trial protocol | SPIRIT 2025 | no: use the official checklist |
-| Systematic review / meta-analysis | PRISMA 2020 | no |
+| Systematic review / meta-analysis | PRISMA 2020 | `prisma-2020` |
 | Diagnostic accuracy | STARD 2015 | no |
 | Case report | CARE | no |
 | Animal study | ARRIVE 2.0 | no |
@@ -27,7 +27,7 @@ two directories above this SKILL.md). Standard library only; reads `.md`,
 | Routinely collected data (EHR, claims, registries) | RECORD, on top of STROBE | STROBE only |
 | Mendelian randomisation | STROBE-MR | no |
 | LLM-based prediction or text models | TRIPOD-LLM | no |
-| Pharmacovigilance disproportionality (FAERS, VigiBase, JADER) | READUS-PV | no |
+| Pharmacovigilance disproportionality (FAERS, VigiBase, JADER, EudraVigilance) | READUS-PV | `readus-pv-2024` |
 
 For a design marked "no", say which guideline applies, link the EQUATOR
 Network page (https://www.equator-network.org), and do the same
@@ -78,8 +78,13 @@ checklist does not cover its extra items.
   participants). Leave `[[to fill: ...]]` placeholders instead.
 - A complete checklist is about how fully the study is reported, not how
   good it is. Say so if the person seems to read it as a quality score.
-- Item wording is from the official checklists (CC BY). Cite the guideline
-  paper the worksheet names when the checklist goes to a journal.
+- Item wording is from the official checklists. CONSORT, STROBE, TRIPOD+AI
+  and PRISMA are CC BY; READUS-PV is CC BY-NC 4.0 (non-commercial use only).
+  Cite the guideline paper the worksheet names when the checklist goes to a
+  journal.
+- Abstract checklists (CONSORT, TRIPOD+AI, PRISMA, READUS-PV for abstracts)
+  are not shipped: check the abstract against the official abstract
+  checklist by hand when the journal asks for it.
 
 ---
 

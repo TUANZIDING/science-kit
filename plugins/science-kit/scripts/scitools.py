@@ -29,7 +29,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-__version__ = "0.5.0"
+__version__ = "0.6.0"
 UA = f"science-kit/{__version__} (+https://github.com/TUANZIDING/science-kit)"
 # This macOS Python installation has an older default root store.
 _TLS_CONTEXT = ssl.create_default_context()

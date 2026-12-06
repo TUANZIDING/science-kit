@@ -1,7 +1,7 @@
 {
   "name": "science-kit",
-  "version": "0.5.0",
-  "description": "Open-source research skills for Claude Code and Codex: 31 skills covering verified literature review, citation and retraction checking, CONSORT/STROBE/TRIPOD+AI reporting checks, reproducible analysis, publication figures, traceable reports, gene/protein/pathway/variant/cancer/structure/chemistry/drug/trial records, NSFC and US federal funding landscapes, long-PDF reading, batch screening and topic selection, over 45+ public databases.",
+  "version": "0.6.0",
+  "description": "Open-source research skills for Claude Code and Codex: 31 skills covering verified literature review, citation and retraction checking, CONSORT/STROBE/TRIPOD+AI/PRISMA/READUS-PV reporting checks, reproducible analysis, publication figures, traceable reports, gene/protein/pathway/variant/cancer/structure/chemistry/drug/trial records, NSFC and US federal funding landscapes, long-PDF reading, batch screening and topic selection, over 45+ public databases.",
   "author": {
     "name": "TUANZIDING",
     "url": "https://github.com/TUANZIDING"

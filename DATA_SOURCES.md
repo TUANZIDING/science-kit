@@ -85,3 +85,7 @@ does neither, and will not grow a module that does.
 - No redistribution of source data; nothing is cached in this repository.
 - No credentials are read, stored or transmitted. The only environment
   variables used are the two above.
+
+## Reporting checklists
+
+The reporting-guideline item text in `plugins/science-kit/assets/guidelines/` keeps its authors' licenses (CONSORT 2025, STROBE, TRIPOD+AI and PRISMA 2020 are CC BY; READUS-PV is CC BY-NC 4.0, non-commercial use only). See that folder's README.
