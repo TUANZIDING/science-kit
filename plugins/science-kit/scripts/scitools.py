@@ -12,6 +12,9 @@ exit code, so "no hits" is distinguishable from "the lookup failed".
 """
 from __future__ import annotations
 
+import hashlib
+import unicodedata
+
 import argparse
 import csv
 import io
@@ -25,7 +28,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-UA = "science-kit/0.2 (+https://github.com/TUANZIDING/science-kit)"
+__version__ = "0.4.0"
+UA = f"science-kit/{__version__} (+https://github.com/TUANZIDING/science-kit)"
 # This macOS Python installation has an older default root store.
 _TLS_CONTEXT = ssl.create_default_context()
 _mac_ca = "/opt/homebrew/etc/ca-certificates/cert.pem"
@@ -110,9 +114,15 @@ def _find_dois(text):
     return out
 
 
+_RUN = {"sha256": None, "bytes": 0}
+
+
 def _out(obj):
-    json.dump(obj, sys.stdout, ensure_ascii=False, indent=2, default=str)
-    sys.stdout.write("\n")
+    text = json.dumps(obj, ensure_ascii=False, indent=2, default=str) + "\n"
+    h = hashlib.sha256(text.encode("utf-8"))
+    _RUN["sha256"] = h.hexdigest()
+    _RUN["bytes"] += len(text.encode("utf-8"))
+    sys.stdout.write(text)
 
 
 def _ids(s):
@@ -144,7 +154,9 @@ def _epmc_row(r):
         "open_access": r.get("isOpenAccess") == "Y",
         "has_full_text": r.get("hasTextMinedTerms") == "Y" or r.get("inEPMC") == "Y",
         "pub_types": pts,
-        "retracted": any("retract" in p.lower() for p in pts),
+        "retracted": any(p.strip().lower() == "retracted publication" for p in pts),
+        "journal_abbrev": (((r.get("journalInfo") or {}).get("journal") or {}).get("isoabbreviation")
+                           or ((r.get("journalInfo") or {}).get("journal") or {}).get("medlineAbbreviation")),
         "abstract": r.get("abstractText"),
     }
 
@@ -232,9 +244,32 @@ def _crossref(doi):
         "type": m.get("type"), "publisher": m.get("publisher"),
         "cited_by": m.get("is-referenced-by-count"),
         "updates": updates,
-        "retracted": any("retract" in (u.get("type") or "").lower() for u in updates)
-                     or title.lower().startswith("retract"),
+        "retracted": any(_update_level(u.get("type")) == "retraction" for u in updates),
+        "update_level": _worst_update(updates),
     }
+
+
+# Severity of a post-publication update, worst first.
+_UPDATE_ORDER = ["retraction", "expression_of_concern", "correction", "minor"]
+
+
+def _update_level(utype):
+    t = (utype or "").lower().replace("-", "_").replace(" ", "_")
+    if "retract" in t or "withdraw" in t or "removal" in t:
+        return "retraction"
+    if "concern" in t:
+        return "expression_of_concern"
+    if any(k in t for k in ("correct", "errat", "corrigend")):
+        return "correction"
+    return "minor"   # addendum, new_version, clarification, ...
+
+
+def _worst_update(updates):
+    levels = {_update_level(u.get("type")) for u in updates or []}
+    for lv in _UPDATE_ORDER:
+        if lv in levels:
+            return lv
+    return None
 
 
 def cmd_paper(a):
@@ -308,43 +343,178 @@ def cmd_references(a):
     _out(_get(f"{EPMC}/{src}/{val}/references", {"format": "json", "pageSize": a.n}))
 
 
+_STOP = set("""a an and the of in on for with to from by at as or is are was were be
+into via its their using use among between after before during under over vs versus""".split())
+
+
+def _fold(t):
+    t = unicodedata.normalize("NFKD", t or "")
+    return "".join(c for c in t if not unicodedata.combining(c)).lower()
+
+
+def _words(t):
+    return [w for w in re.findall(r"[a-z0-9]+", _fold(t)) if len(w) > 2 and w not in _STOP]
+
+
+def _claimed(line):
+    """What a free-text reference line claims: first-author surname and year."""
+    body = re.sub(r"(doi:?\s*|https?://\S+|10\.\d{4,9}/\S+|PMID:?\s*\d+|PMCID:?\s*PMC\d+)", " ",
+                  line, flags=re.I)
+    body = re.sub(r"^\s*(\[\d+\]|\d+[.)])\s*", "", body)        # "[12]" / "12." numbering
+    years = [int(y) for y in re.findall(r"(?<!\d)(1[89]\d\d|20\d\d)(?!\d)", body)]
+    m = re.match(r"\s*([A-Z\u00C0-\u024F][A-Za-z\u00C0-\u024F'\-]+(?:\s+(?:van|von|de|der|da|di|le|la)\s+[A-Z][A-Za-z'\-]+)?)"
+                 r"(?=\s*,?\s+[A-Z]{1,3}\b|\s*,\s*[A-Z]\.|\s+et\s+al|\s*,)", body)
+    surname = m.group(1) if m else None
+    return {"surname": surname, "year": years[0] if years else None, "text": body}
+
+
+def _first_author(authors):
+    first = re.split(r"[;,]", authors or "")[0].strip()
+    return first.split()[0] if first else ""
+
+
+def _compare(claim, rec):
+    """Return (hard problems, soft warnings) between a claimed reference and a resolved record."""
+    hard, soft = [], []
+    if claim["surname"] and rec.get("authors"):
+        want = _fold(claim["surname"]).replace(" ", "")
+        fa = _fold(_first_author(rec["authors"])).replace(" ", "")
+        all_auth = _fold(rec["authors"]).replace(" ", "")
+        if want and fa and want != fa and not fa.startswith(want) and not want.startswith(fa):
+            where = "listed as a co-author" if want in all_auth else "not among the authors"
+            hard.append(f"first author: cited {claim['surname']}, record has {_first_author(rec['authors'])} ({where})")
+    try:
+        ry = int(str(rec.get("year"))[:4]) if rec.get("year") else None
+    except ValueError:
+        ry = None
+    if claim["year"] and ry and abs(claim["year"] - ry) > 1:    # +/-1 for epub vs print year
+        hard.append(f"year: cited {claim['year']}, record has {ry}")
+    title_w = set(_words(rec.get("title")))
+    line_w = set(_words(claim["text"]))
+    if title_w and len(line_w) >= 8:
+        overlap = len(title_w & line_w) / len(title_w)
+        if overlap < 0.3:
+            soft.append(f"title: little overlap with the record's title ({overlap:.0%}); check the DOI points to the paper you mean")
+    return hard, soft
+
+
+def _fuzzy_match(line):
+    """Free-text citation -> (kind, value, method) via NCBI citation matcher, then Crossref."""
+    try:
+        res = _ncbi("https://pubmed.ncbi.nlm.nih.gov/api/citmatch/",
+                    {"method": "heuristic", "raw-text": line})
+        uids = (((res or {}).get("result") or {}).get("uids")) or []
+        if uids and uids[0].get("pubmed"):
+            return "pmid", uids[0]["pubmed"], "pubmed-citmatch"
+    except Exception:
+        pass
+    res = _get("https://api.crossref.org/works",
+               {"query.bibliographic": line, "rows": 1, "mailto": EMAIL or None})
+    items = ((res or {}).get("message") or {}).get("items") or []
+    if items and (items[0].get("score") or 0) >= 60:
+        return "doi", items[0]["DOI"], "crossref-bibliographic"
+    return None, None, None
+
+
+def _check_one(line):
+    dois = _find_dois(line)
+    pmid_m = re.search(r"PMID:?\s*(\d{5,9})", line, re.I)
+    pmc_m = re.search(r"PMC\d+", line)
+    method = "identifier"
+    if dois:
+        kind, val = "doi", dois[0]
+    elif pmid_m:
+        kind, val = "pmid", pmid_m.group(1)
+    elif pmc_m:
+        kind, val = "pmcid", pmc_m.group(0)
+    else:
+        kind, val, method = _fuzzy_match(line)
+    rec = _epmc_lookup(kind, val) if kind else None
+    doi = val if kind == "doi" else (rec or {}).get("doi")
+    cr = _crossref(doi)
+    best = rec or cr
+    row = {"input": line, "matched_by": method if best else None}
+    if not best:
+        row.update(status="NOT_FOUND", issues=["no record found by identifier or citation matching"])
+        return row
+    merged = dict(cr or {}); merged.update({k: v for k, v in (rec or {}).items() if v})
+    claim = _claimed(line)
+    hard, soft = _compare(claim, merged)
+    updates = (cr or {}).get("updates") or []
+    level = _worst_update(updates)
+    if (rec or {}).get("retracted"):
+        level = "retraction"
+    issues = list(hard)
+    if level == "retraction":
+        status = "RETRACTED"
+    elif level == "expression_of_concern":
+        status = "EXPRESSION_OF_CONCERN"
+    elif hard:
+        status = "MISMATCH"
+    elif level == "correction":
+        status = "HAS_UPDATES"
+    else:
+        status = "OK"
+    if level and level != "minor":
+        issues.append(f"post-publication update: {level}")
+    if method != "identifier":
+        soft.append(f"no DOI/PMID in the line; matched by {method}, confirm it is the intended paper")
+    row.update(status=status, issues=issues, warnings=soft,
+               claimed={"first_author": claim["surname"], "year": claim["year"]},
+               resolved_title=merged.get("title"), year=merged.get("year"),
+               journal=merged.get("journal"), authors=merged.get("authors"),
+               doi=(cr or rec or {}).get("doi"), pmid=(rec or {}).get("pmid"),
+               is_preprint=(rec or {}).get("is_preprint"),
+               update_level=level, updates=updates)
+    return row
+
+
 def cmd_citecheck(a):
     """Verify a reference list: one reference per line of a text file."""
     with open(a.file, encoding="utf-8") as f:
         lines = [l.strip() for l in f if l.strip() and not l.lstrip().startswith("#")]
     rows = []
     for line in lines:
-        dois = _find_dois(line)
-        pmid_m = re.search(r"PMID:?\s*(\d{5,9})", line, re.I)
-        ident = (dois[0] if dois else
-                 pmid_m.group(1) if pmid_m else line)
-        kind, val = _resolve_id(ident)
         try:
-            rec = _epmc_lookup(kind, val)
-            doi = val if kind == "doi" else (rec or {}).get("doi")
-            cr = _crossref(doi)
+            rows.append(_check_one(line))
         except Exception as e:
             rows.append({"input": line, "status": "ERROR", "detail": str(e)[:200]})
-            continue
-        best = rec or cr
-        status = "NOT_FOUND" if not best else "OK"
-        if best and ((rec or {}).get("retracted") or (cr or {}).get("retracted")):
-            status = "RETRACTED"
-        elif cr and cr.get("updates"):
-            status = "HAS_UPDATES"
-        rows.append({"input": line, "status": status,
-                     "resolved_title": (best or {}).get("title"),
-                     "year": (best or {}).get("year"),
-                     "journal": (best or {}).get("journal"),
-                     "authors": (best or {}).get("authors"),
-                     "doi": (cr or rec or {}).get("doi"),
-                     "pmid": (rec or {}).get("pmid"),
-                     "updates": (cr or {}).get("updates")})
         time.sleep(0.15)
     summary = {}
     for r in rows:
         summary[r["status"]] = summary.get(r["status"], 0) + 1
-    _out({"summary": summary, "references": rows})
+    _out({"summary": summary, "references": rows,
+          "note": "MISMATCH compares first author and year (+/-1) with the resolved record. "
+                  "Whether a paper supports the sentence citing it still needs reading (UNSUPPORTED)."})
+    if a.strict and any(r["status"] != "OK" for r in rows):
+        sys.exit(3)
+
+
+def cmd_crossref(a):
+    """Crossref works search across every field (titles, authors, journals, years)."""
+    flt = []
+    if a.since:
+        flt.append(f"from-pub-date:{a.since}")
+    if a.until:
+        flt.append(f"until-pub-date:{a.until}")
+    if a.type:
+        flt.append(f"type:{a.type}")
+    res = _get("https://api.crossref.org/works",
+               {"query.bibliographic": a.query, "query.author": a.author,
+                "query.container-title": a.journal, "filter": ",".join(flt) or None,
+                "rows": min(a.n, 100), "mailto": EMAIL or None,
+                "select": "DOI,title,author,container-title,issued,type,is-referenced-by-count,update-to"})
+    msg = (res or {}).get("message") or {}
+    out = []
+    for m in msg.get("items") or []:
+        out.append({"doi": m.get("DOI"), "title": (m.get("title") or [None])[0],
+                    "authors": "; ".join(f"{x.get('family', '')} {x.get('given', '')}".strip()
+                                         for x in (m.get("author") or [])[:6]),
+                    "journal": (m.get("container-title") or [None])[0],
+                    "year": (m.get("issued", {}).get("date-parts") or [[None]])[0][0],
+                    "type": m.get("type"), "cited_by": m.get("is-referenced-by-count"),
+                    "is_update_notice": bool(m.get("update-to"))})
+    _out({"query": a.query, "total": msg.get("total-results"), "results": out})
 
 
 def cmd_preprint(a):
@@ -367,7 +537,7 @@ def cmd_arxiv(a):
     """arXiv search (Atom feed parsed to JSON)."""
     xml = _get("https://export.arxiv.org/api/query",
                {"search_query": a.query, "start": 0, "max_results": a.n,
-                "sortBy": "relevance"}, accept="application/atom+xml", raw=True)
+                "sortBy": a.sort, "sortOrder": "descending"}, accept="application/atom+xml", raw=True)
     out = []
     for entry in re.findall(r"<entry>(.*?)</entry>", xml or "", re.S):
         def g(tag):
@@ -1165,12 +1335,26 @@ CHECKS = [
 ]
 
 
+def _redact_proxy(url):
+    """Show only scheme://host:port of a proxy; never its user name, password or token."""
+    if not url:
+        return None
+    try:
+        u = urllib.parse.urlsplit(url if "://" in url else "http://" + url)
+        host = u.hostname or "?"
+        port = f":{u.port}" if u.port else ""
+        cred = " (credentials hidden)" if (u.username or u.password) else ""
+        return f"{u.scheme}://{host}{port}{cred}"
+    except Exception:
+        return "set (unparseable, hidden)"
+
+
 def cmd_doctor(a):
     """Check this machine: Python, optional packages and every data source."""
     import platform
     env = {"python": sys.version.split()[0], "platform": platform.platform(),
            "scitools": os.path.abspath(__file__),
-           "proxy": os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None,
+           "proxy": _redact_proxy(os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")),
            "email_set": bool(EMAIL)}
     pkgs = {}
     for p in ("numpy", "pandas", "scipy", "matplotlib", "statsmodels", "seaborn",
@@ -1551,6 +1735,9 @@ def cmd_admet(a):
 def main(argv=None):
     p = argparse.ArgumentParser(prog="scitools", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--version", action="version", version=f"scitools {__version__}")
+    p.add_argument("--log", default=os.environ.get("SCITOOLS_LOG") or None, metavar="FILE",
+                   help="append a provenance record (JSON line) for this run; or set SCITOOLS_LOG")
     sub = p.add_subparsers(dest="cmd", required=True, metavar="COMMAND")
 
     def add(name, fn, **kw):
@@ -1570,11 +1757,17 @@ def main(argv=None):
     s = add("citations", cmd_citations); s.add_argument("id"); s.add_argument("-n", type=int, default=25)
     s = add("references", cmd_references); s.add_argument("id"); s.add_argument("-n", type=int, default=100)
     s = add("citecheck", cmd_citecheck); s.add_argument("file")
+    s.add_argument("--strict", action="store_true", help="exit 3 if any reference is not OK")
+    s = add("crossref", cmd_crossref); s.add_argument("query"); s.add_argument("--author")
+    s.add_argument("--journal"); s.add_argument("--since", help="YYYY or YYYY-MM-DD")
+    s.add_argument("--until"); s.add_argument("--type", help="e.g. journal-article")
+    s.add_argument("-n", type=int, default=20)
     s = add("preprint", cmd_preprint); s.add_argument("--query"); s.add_argument("--doi")
     s.add_argument("--server", default="biorxiv", choices=["biorxiv", "medrxiv"])
     s.add_argument("--start", default="2024-01-01"); s.add_argument("--end", default="2024-12-31")
     s.add_argument("--category"); s.add_argument("-n", type=int, default=20)
     s = add("arxiv", cmd_arxiv); s.add_argument("query"); s.add_argument("-n", type=int, default=15)
+    s.add_argument("--sort", default="relevance", choices=["relevance", "submittedDate", "lastUpdatedDate"])
     s = add("openalex", cmd_openalex); s.add_argument("query"); s.add_argument("--filter")
     s.add_argument("-n", type=int, default=20)
 
@@ -1721,13 +1914,37 @@ def main(argv=None):
     s = add("doctor", cmd_doctor); s.add_argument("--only", help="limit to a source or group")
 
     a = p.parse_args(argv)
+    t0, code, err = time.time(), 0, None
     try:
         a.f(a)
     except BrokenPipeError:
         pass
+    except SystemExit as e:
+        code = e.code if isinstance(e.code, int) else (0 if e.code is None else 1)
+        raise
     except Exception as e:
-        print(f"error: {type(e).__name__}: {e}", file=sys.stderr)
+        code, err = 1, f"{type(e).__name__}: {e}"[:300]
+        print(f"error: {err}", file=sys.stderr)
         sys.exit(1)
+    finally:
+        if a.log:
+            _write_log(a.log, argv if argv is not None else sys.argv[1:], a.cmd, code, err, t0)
+
+
+def _write_log(path, argv, cmd, code, err, t0):
+    """One JSON line per run: enough to say later exactly which query produced which output."""
+    rec = {"time_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0)),
+           "scitools": __version__, "python": sys.version.split()[0],
+           "command": cmd, "argv": [x for x in argv if x != "--log" and x != path],
+           "exit_code": code, "seconds": round(time.time() - t0, 2),
+           "output_sha256": _RUN["sha256"], "output_bytes": _RUN["bytes"], "error": err}
+    try:
+        d = os.path.dirname(os.path.abspath(path))
+        os.makedirs(d, exist_ok=True)
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except OSError as e:
+        print(f"warning: could not write log {path}: {e}", file=sys.stderr)
 
 
 if __name__ == "__main__":

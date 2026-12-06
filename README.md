@@ -3,7 +3,7 @@
 <h1 align="center">科研工具箱 · Science Kit</h1>
 <p align="center">在 Codex 或 Claude Code 中检索文献、核对引文，沿着分析脚本找到报告中每个数字的出处。</p>
 <p align="center"><a href="README.md">简体中文</a> · <a href="docs/English-v1.0.md">English</a></p>
-<p align="center"><a href="https://github.com/TUANZIDING/science-kit/releases/latest"><img src="https://img.shields.io/github/v/release/TUANZIDING/science-kit" alt="GitHub Release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-19766d" alt="MIT"></a></p>
+<p align="center"><a href="https://github.com/TUANZIDING/science-kit/releases/latest"><img src="https://img.shields.io/github/v/release/TUANZIDING/science-kit" alt="GitHub Release"></a> <a href="https://github.com/TUANZIDING/science-kit/actions/workflows/tests.yml"><img src="https://github.com/TUANZIDING/science-kit/actions/workflows/tests.yml/badge.svg" alt="tests"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-19766d" alt="MIT"></a></p>
 <p align="center"><a href="#use-cases">使用场景</a> · <a href="#examples">示例</a> · <a href="#quick-start">快速开始</a> · <a href="#workflow">工作流</a> · <a href="#coverage">能力与数据源</a> · <a href="#contribute">参与共创</a></p>
 
 <a id="use-cases"></a>
@@ -12,7 +12,7 @@
 
 | 研究中遇到的问题 | 可以从哪里开始 |
 |---|---|
-| 综述草稿里的一条引用能否支持原句？ | 用 [citation-check](plugins/science-kit/skills/sci-core-citation-check/SKILL.md) 匹配 DOI 或 PMID，检查题名、年份和撤稿标记，再回到原文核对论断。 |
+| 综述草稿里的一条引用能否支持原句？ | 用 [citation-check](plugins/science-kit/skills/sci-core-citation-check/SKILL.md) 匹配 DOI、PMID 或整条引文，自动比对第一作者和年份，标出撤稿、关注声明和勘误，再回到原文核对论断。 |
 | TGFBR2 与肌肉纤维化有哪些公开数据？ | 用 [gene-protein-lookup](plugins/science-kit/skills/sci-bio-gene-protein-lookup/SKILL.md) 定位基因，再通过 [omics-datasets](plugins/science-kit/skills/sci-bio-omics-datasets/SKILL.md) 找 GEO、PRIDE 等数据记录。 |
 | 准备把结果交给合作者复算？ | 用 [report](plugins/science-kit/skills/sci-core-report/SKILL.md) 核对数字来源，再用 [export](plugins/science-kit/skills/sci-core-export/SKILL.md) 整理脚本、依赖和文件哈希。 |
 
@@ -93,7 +93,7 @@ export SCITOOLS_EMAIL="you@university.edu"
 export SCITOOLS_TIMEOUT=60
 ```
 
-可用 `SCITOOLS_NCBI_API_KEY` 配置自己的 NCBI 密钥。更新 Codex 插件市场后，再安装最新版本：
+可用 `SCITOOLS_NCBI_API_KEY` 配置自己的 NCBI 密钥。设置 `SCITOOLS_LOG=runs.jsonl` 后，每次查询都会追加一条运行记录（时间、版本、命令、输出哈希），便于事后溯源。更新 Codex 插件市场后，再安装最新版本：
 ```sh
 codex plugin marketplace upgrade science-kit
 codex plugin add science-kit@science-kit
@@ -108,6 +108,6 @@ codex plugin add science-kit@science-kit
 
 [贡献指南](CONTRIBUTING.md) · [数据源与许可](DATA_SOURCES.md) · [安全说明](SECURITY.md) · [更新记录](CHANGELOG.md) · [引用方式](CITATION.cff) · [项目声明](DISCLAIMER.md)
 
-Science Kit 参照 Claude Science 的公开技能清单独立实现，由本地脚本访问公共数据库。涉及医学的输出仅供科研参考。
+Science Kit 的技能范围参考了 Claude Science 公开的技能清单，独立实现、覆盖其中一部分，由本地脚本访问公共数据库，与 Anthropic 无关。涉及医学的输出仅供科研参考。
 
 <p align="center"><a href="https://github.com/TUANZIDING">TUANZIDING</a> · <a href="LICENSE">MIT</a> · 主图为 ImageGen 生成的概念插画</p>

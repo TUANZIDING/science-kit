@@ -12,6 +12,12 @@
    what you ran and what came back. An untested command is worse than a
    missing one: it makes an assistant confidently report nothing.
 
+The offline suite also fails when a skill cites a `scitools` command or
+`--flag` that does not exist, when manifest versions disagree, or when the
+README's skill/command counts are stale. Bump the version in
+`scitools.py`, both `plugin.json` files, `.claude-plugin/marketplace.json`,
+`CITATION.cff` and the top of `CHANGELOG.md` together.
+
 ## Adding or changing a skill
 
 A skill is instructions an AI assistant follows without a human reading them
@@ -28,6 +34,7 @@ first, so the bar is correctness over completeness:
 ## Testing
 
 ```bash
+python3 -m unittest discover -s tests -p "test*.py"   # offline, stdlib only; CI runs this
 python3 plugins/science-kit/scripts/scitools.py doctor
 claude plugin validate plugins/science-kit --profile directory
 codex plugin marketplace add . && codex plugin add science-kit@science-kit

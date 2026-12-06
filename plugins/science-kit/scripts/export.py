@@ -7,6 +7,7 @@ Creates a self-contained folder with:
   README.md          what, how to rerun, file list with sha256
   notebook.ipynb     the step scripts (00_*.py, 01_*.py …) as notebook cells, in order
   LOG.md             copied from the analysis
+  runs.jsonl         scitools provenance log, when the analysis kept one (SCITOOLS_LOG)
   requirements.lock  `pip freeze` of the current environment
   outputs/           copied tables, figures, numbers.json
   scripts/           the original scripts
@@ -65,7 +66,7 @@ def main():
 
     if os.path.isdir(os.path.join(a.src, "outputs")):
         shutil.copytree(os.path.join(a.src, "outputs"), os.path.join(out, "outputs"), dirs_exist_ok=True)
-    for f in ("LOG.md", "requirements.txt"):
+    for f in ("LOG.md", "requirements.txt", "runs.jsonl"):
         if os.path.exists(os.path.join(a.src, f)):
             shutil.copy2(os.path.join(a.src, f), out)
     freeze = subprocess.run([sys.executable, "-m", "pip", "freeze"], capture_output=True, text=True).stdout

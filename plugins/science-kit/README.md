@@ -1,12 +1,12 @@
 # Science Kit — 科研插件（Claude Code + Codex 通用）
 
-把 **Claude Science 的全部技能**打包成一个在 **Claude Code** 和 **OpenAI Codex** 上都能安装的开源插件：30 个技能 + 一个零依赖的 Python 命令行工具（75 个子命令，覆盖 45+ 个公共科学数据库）。
+一个在 **Claude Code** 和 **OpenAI Codex** 上都能安装的开源科研插件：30 个技能 + 一个零依赖的 Python 命令行工具（74 个子命令，覆盖 45+ 个公共科学数据库）。
 
 核心原则：**每条引用都要在数据库里核实过，每个数字都要来自真正跑过的代码。**
 
-A portable, open-source port of Claude Science's skill set that installs in both Claude Code and Codex.
+An open-source research plugin for Claude Code and Codex. Its skill scope was informed by Claude Science's public skill list; it implements a subset, independently.
 
-> **独立开源项目，与 Anthropic 无关**，不是 Claude Science 的源码，也未获其背书。这是按其公开技能清单重新实现的可移植版本。
+> **独立开源项目，与 Anthropic 无关**，不是 Claude Science 的源码，也未获其背书。技能范围参考了其公开技能清单，独立实现、只覆盖其中一部分，不包含其计算环境、渲染器和 GPU 模型。
 > 完整声明见 [DISCLAIMER.md](DISCLAIMER.md)，数据源条款见 [DATA_SOURCES.md](DATA_SOURCES.md)。
 
 ## 安装 Install
@@ -40,9 +40,9 @@ python3 ~/.science-kit/scripts/scitools.py doctor     # 或插件目录下的 sc
 
 依赖：Python ≥ 3.8 + 网络。`scitools.py` 只用标准库。分析类技能会用到 numpy/pandas/scipy/matplotlib；PDF 工具可选 `pypdfium2` 或 poppler。
 
-## 29 个技能
+## 30 个技能
 
-### 核心（对应 Claude Science 的 14 个）
+### 核心（参照 Claude Science 的 14 个核心技能）
 | 技能 | 用途 |
 |---|---|
 | `sci-core-lit-review` | 文献综述：多轮检索 → 读原文 → 证据分级 → 逐条核实引用 |
@@ -61,7 +61,7 @@ python3 ~/.science-kit/scripts/scitools.py doctor     # 或插件目录下的 sc
 | `sci-core-grants-gov` | Grants.gov 美国联邦基金机会与截止日期 |
 | `sci-cn-nsfc` | 国自然：方向资助格局、基金号产出、学部归属（经文献致谢） |
 
-### 领域（对应 Claude Science 的 12 个领域插件）
+### 领域（参照 Claude Science 的 12 个领域插件）
 | 技能 | 数据源 |
 |---|---|
 | `sci-bio-literature` | PubMed、PMC、Europe PMC、bioRxiv/medRxiv、arXiv、OpenAlex |
@@ -89,11 +89,11 @@ python3 ~/.science-kit/scripts/scitools.py doctor     # 或插件目录下的 sc
 ## 命令行工具
 
 ```bash
-S="python3 plugins/science-kit/scripts/scitools.py"   # 62 个子命令，全部输出 JSON
+S="python3 plugins/science-kit/scripts/scitools.py"   # 74 个子命令，全部输出 JSON；--log 记录每次运行
 $S doctor                                   # 先跑这个
 $S search "TGFBR2 fibro-adipogenic progenitors" --since 2018 --abstracts
 $S paper 10.1038/nature12373                # DOI/PMID/PMCID/标题 → 元数据 + 撤稿标记
-$S citecheck refs.txt                       # 批量核实参考文献
+$S citecheck refs.txt [--strict]            # 批量核实参考文献：撤稿/关注声明/作者年份错配
 $S fulltext PMC3814315 --out paper.txt
 $S gene TGFBR2 ; $S protein P37173 ; $S vep --rsid rs699 ; $S go P37173
 $S pathways "TGFBR2,SMAD2,SMAD3" ; $S string "TGFBR2,SMAD2" ; $S intact TGFBR2
@@ -141,7 +141,7 @@ export SCITOOLS_TIMEOUT=60                    # 可选
 - **没有**云端计算内核、notebook 托管执行、Claude Science 的 MCP 服务器。这里用 skills + 本地脚本实现同样的工作流。
 - 不运行任何 GPU 模型（AlphaFold、ProteinMPNN、RFdiffusion、ESM、scGPT 等）。相关技能会**明说做不到**并给出替代路径，而不是编造结果。
 - 数据库通过公开 REST/GraphQL 接口直连，没有 Arca 这类聚合层。
-- 技能名基本与 Claude Science 对齐，便于对照。
+- 技能名基本与 Claude Science 对齐，便于对照。Claude Science 独立桌面版将于 2026-12-16 停用并并入 Claude，本项目不随之变化。
 - 额外补了 Claude Science 的 MCP 服务器里有、本插件 v0.2 还缺的能力：ID 互转、相关文献、
   自由文本引文匹配、预印本是否已发表、试验终点对标、研究者与中心、入排标准、
   FDA 不良事件/召回/器械记录、ChEMBL 计算性质。

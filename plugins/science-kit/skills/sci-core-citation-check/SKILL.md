@@ -14,13 +14,18 @@ directories above this SKILL.md).
 
 1. **Extract references** from the draft into `refs.txt`, one per line.
    Keep the original text of each line (authors, title, journal, year, DOI,
-   PMID) — the checker pulls the DOI or PMID out of the line if present,
-   otherwise searches by title.
-2. **Run** `scitools citecheck refs.txt > citecheck.json`.
-3. **Compare** each `resolved_title / year / journal` against what the draft
-   says. A resolved record that does not match the claimed authors, year or
-   journal is a MISMATCH even when the status is OK — the DOI may point to a
-   different paper.
+   PMID) — the checker pulls the DOI / PMID / PMCID out of the line if
+   present, otherwise matches the whole citation (PubMed citation matcher,
+   then Crossref bibliographic search).
+2. **Run** `scitools citecheck refs.txt > citecheck.json` (add `--strict` to
+   get exit code 3 when anything is not OK, e.g. in a pre-submission script).
+3. **Read `issues` and `warnings`** for each reference. The checker already
+   compares the first author's surname and the year (±1 for epub vs print)
+   with the resolved record and sets MISMATCH when they differ — the DOI may
+   point to a different paper. It cannot judge journal abbreviations or
+   titles reliably, so also compare `resolved_title / journal` yourself and
+   treat a `title:` warning or a `matched_by` other than `identifier` as
+   "confirm by reading".
 4. For every in-text claim attributed to a reference, spot-check that the
    paper actually supports it (abstract via `scitools paper <id>`; full text
    via `scitools fulltext`). Mark UNSUPPORTED where it does not.
@@ -29,8 +34,10 @@ directories above this SKILL.md).
    | # | Reference as written | Status | Problem | Fix |
    |---|---|---|---|---|
 
-   Status ∈ OK · MISMATCH · NOT_FOUND · RETRACTED · HAS_UPDATES (erratum /
-   expression of concern) · UNSUPPORTED · ERROR (lookup failed — retry, do not
+   Status, worst first: RETRACTED · EXPRESSION_OF_CONCERN · MISMATCH ·
+   HAS_UPDATES (correction / erratum) · NOT_FOUND · OK (addenda and new
+   versions stay OK, listed under `updates`) — plus UNSUPPORTED, which only
+   you can assign after reading, and ERROR (lookup failed — retry, do not
    treat as fake).
 
 ## Rules

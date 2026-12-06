@@ -17,6 +17,7 @@ analysis/<short-name>/
   01_<step>.py      # one script per step; each reads files and writes files
   outputs/          # tables (.csv), figures (.png + .pdf), numbers.json
   LOG.md            # what was run, when, and what came out
+  runs.jsonl        # scitools provenance: export SCITOOLS_LOG=analysis/<short-name>/runs.jsonl
   requirements.txt  # exact versions: `pip freeze | grep -iE 'pandas|numpy|scipy|statsmodels|...'`
 ```
 

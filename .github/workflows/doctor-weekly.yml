@@ -1,0 +1,58 @@
+name: weekly data-source check
+
+# Public APIs change without notice. Once a week, ask every data source a
+# known-good question; if any stops answering, open (or update) one issue.
+on:
+  schedule:
+    - cron: "17 1 * * 1"   # Mondays 01:17 UTC (09:17 Beijing)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  doctor:
+    runs-on: ubuntu-latest
+    env:
+      SCITOOLS_EMAIL: ${{ vars.SCITOOLS_EMAIL || 'science-kit-ci@users.noreply.github.com' }}
+      SCITOOLS_TIMEOUT: "60"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run doctor
+        run: python plugins/science-kit/scripts/scitools.py doctor > doctor.json
+      - name: Summarise
+        id: sum
+        run: |
+          python - <<'PY'
+          import json, os
+          d = json.load(open("doctor.json"))
+          bad = [c for c in d["checks"] if c["status"] != "ok"]
+          lines = [f"Weekly check: {d['data_sources']['ok']}/{d['data_sources']['checked']} data sources answered.", ""]
+          if bad:
+              lines += ["| source | group | status | detail |", "|---|---|---|---|"]
+              lines += [f"| `{c['source']}` | {c['group']} | {c['status']} | {(c['detail'] or '').replace('|', '/')[:120]} |" for c in bad]
+              lines += ["", "Reproduce: `python3 plugins/science-kit/scripts/scitools.py doctor --only <source>`"]
+          open("summary.md", "w").write("\n".join(lines) + "\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"failing={len(bad)}\n")
+          PY
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doctor-report
+          path: doctor.json
+      - name: Open or update the tracking issue
+        if: steps.sum.outputs.failing != '0'
+        run: |
+          title="Data sources failing in weekly check"
+          num=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file summary.md
+          else
+            gh issue create --title "$title" --body-file summary.md
+          fi

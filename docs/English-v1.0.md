@@ -12,7 +12,7 @@
 
 | Research question | Where to start |
 |---|---|
-| Does a citation support the sentence in my review? | Use [citation-check](../plugins/science-kit/skills/sci-core-citation-check/SKILL.md) to match a DOI or PMID and check title, year and retraction flags. Read the source to assess the claim. |
+| Does a citation support the sentence in my review? | Use [citation-check](../plugins/science-kit/skills/sci-core-citation-check/SKILL.md) to match a DOI, PMID or the whole citation, compare first author and year automatically, and flag retractions, expressions of concern and corrections. Read the source to assess the claim. |
 | Which public datasets cover TGFBR2 and muscle fibrosis? | Resolve the gene with [gene-protein-lookup](../plugins/science-kit/skills/sci-bio-gene-protein-lookup/SKILL.md), then use [omics-datasets](../plugins/science-kit/skills/sci-bio-omics-datasets/SKILL.md) to find records in GEO, PRIDE and related archives. |
 | Can a collaborator reproduce a figure? | Trace its numbers with [report](../plugins/science-kit/skills/sci-core-report/SKILL.md) and bundle the scripts, dependencies and hashes with [export](../plugins/science-kit/skills/sci-core-export/SKILL.md). |
 
@@ -93,7 +93,7 @@ export SCITOOLS_EMAIL="you@university.edu"
 export SCITOOLS_TIMEOUT=60
 ```
 
-Optionally set your NCBI key with `SCITOOLS_NCBI_API_KEY`. To refresh the Codex marketplace and install its latest version:
+Optionally set your NCBI key with `SCITOOLS_NCBI_API_KEY`. With `SCITOOLS_LOG=runs.jsonl`, every query appends a provenance record (time, version, command, output hash). To refresh the Codex marketplace and install its latest version:
 ```sh
 codex plugin marketplace upgrade science-kit
 codex plugin add science-kit@science-kit
@@ -108,6 +108,6 @@ When reporting a data-source issue, include the subcommand, public query and err
 
 [Contributing](../CONTRIBUTING.md) · [Data sources and terms](../DATA_SOURCES.md) · [Security](../SECURITY.md) · [Changelog](../CHANGELOG.md) · [Citation](../CITATION.cff) · [Disclaimer](../DISCLAIMER.md)
 
-Science Kit independently implements workflows from the public Claude Science skill list and accesses public databases through local scripts. Medical outputs are for research use.
+Science Kit's skill scope was informed by the public Claude Science skill list. It is an independent implementation of a subset, accesses public databases through local scripts, and is not affiliated with Anthropic. Medical outputs are for research use.
 
 <p align="center"><a href="https://github.com/TUANZIDING">TUANZIDING</a> · <a href="../LICENSE">MIT</a> · Concept illustration generated with ImageGen</p>
